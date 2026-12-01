@@ -31,7 +31,9 @@ Key facts:
 
 ## Tools
 
-- [Free tools](${SITE.url}/tools): PDF merger and NDA signing, no signup
+- [Tools and products](${SITE.url}/tools): Backscroll, Helio, The Trick Book, free PDF merger and NDA signing
+- [Backscroll](https://backscroll.hubersoftware.com/): local-first Discord chat exporter for Chrome; six file formats, a free 1,000-message cap, optional paid Pro and a separate local agent skill. Manual-install public beta with Discord account risk, not a Chrome Web Store listing.
+- [Backscroll install guide](https://backscroll.hubersoftware.com/install.html): current client download, SHA-256 checksum and manual-install steps
 - [GitHub](https://github.com/wbaxterh): public repositories
 
 ## Optional

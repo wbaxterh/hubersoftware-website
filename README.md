@@ -105,6 +105,10 @@ npm start
 npm run lint
 ```
 
+## Tools catalog checks
+
+After `npm run build`, run `npm run test:tools` to verify the generated `/tools` page, its canonical/social metadata, publisher-linked collection schema, and Backscroll's public-beta/free/Pro disclosures. Backscroll links to its own product site and manual-install guide; its private source repository is not a public download.
+
 ## PDF Merger Tool
 
 The website includes a professional PDF merger tool that:

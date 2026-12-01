@@ -18,14 +18,16 @@ export function Corners() {
 export function Blueprint({
   children,
   className,
+  id,
   light = false,
 }: {
   children: ReactNode;
   className?: string;
+  id?: string;
   light?: boolean;
 }) {
   return (
-    <div className={cn("blueprint", light && "blueprint-light", className)}>
+    <div id={id} className={cn("blueprint", light && "blueprint-light", className)}>
       {children}
       <Corners />
     </div>
