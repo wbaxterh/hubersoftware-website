@@ -6,14 +6,14 @@ import { UPWORK_PROFILE_URL } from "@/lib/stats";
 export const metadata: Metadata = {
   title: "AI Support Platform Case Study | Production LangGraph Orchestrator",
   description:
-    "A retrieval augmented support agent in production for a consumer software company: voice and live chat channels, secure account operations over MCP, Langfuse observability and eval harnesses.",
+    "A LangGraph-based voice and chat support platform, with knowledge retrieval, controlled account operations over MCP, Langfuse tracing and conversation evaluations.",
   alternates: { canonical: "/work/ai-support-platform" },
 };
 
 const FACTS = [
   ["CLIENT", "TechInnovators"],
   ["CHANNELS", "Voice and live chat"],
-  ["SAFETY", "Compliance gated flows"],
+  ["CONTROLS", "Compliance-gated flows"],
   ["QUALITY", "Eval harnesses in CI"],
 ];
 
@@ -39,13 +39,12 @@ export default function AiPlatformCaseStudy() {
       <div className="flex flex-col gap-6">
         <Kicker className="tracking-label">Case study / Client platform</Kicker>
         <h1 className="font-heading text-5xl font-semibold leading-[1.05] md:text-6xl">
-          An AI support agent that survives production.
+          AI support, connected to the systems behind it.
         </h1>
         <p className="max-w-2xl text-lg leading-[1.7] text-neutral-700">
-          A consumer software company needed their legacy chat bots replaced
-          with something that could actually resolve support conversations,
-          on the phone and in chat, without inventing answers or leaking
-          account data.
+          A consumer software company needed support across voice and chat,
+          with access to product knowledge and account workflows. The work
+          included the agent, its tools and the controls around them.
         </p>
       </div>
 
@@ -66,18 +65,16 @@ export default function AiPlatformCaseStudy() {
             The build
           </h2>
           <p className="mb-4">
-            A production LangGraph orchestrator in TypeScript replaced the
-            legacy agents: a retrieval augmented support agent with hybrid
-            vector search over the company&apos;s docs, a compliance gated
-            sales flow, and dedicated state machines for retention and spam
-            routing. The same platform serves voice through a websocket
-            adapter and live chat in the browser.
+            The build used a TypeScript LangGraph orchestrator with hybrid
+            search over the company&apos;s documentation. Separate flows
+            handled support, sales, retention and spam routing. A WebSocket
+            adapter connected voice, alongside live chat in the browser.
           </p>
           <p>
-            Account operations are the part most teams get wrong. Lookups,
-            verification codes, orders and cancellations run through an MCP
-            server over JSON-RPC, so the model never touches credentials and
-            every action is auditable.
+            Account lookups, verification codes, orders and cancellations
+            were exposed through an MCP server over JSON-RPC. That kept
+            credentials in the service layer and gave account actions a
+            controlled interface.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             {STACK.map((t) => (
@@ -87,14 +84,14 @@ export default function AiPlatformCaseStudy() {
         </div>
         <div>
           <h2 className="mb-3 font-heading text-3xl font-semibold text-ink">
-            The discipline
+            Monitoring and evaluation
           </h2>
           <p>
-            Langfuse observability on every conversation, eval harnesses that
-            catch quality slips before customers do, and a CI ingestion
-            pipeline that keeps the knowledge base current as docs change.
-            AI features are software. They deserve the same engineering as
-            the rest of the system.
+            Langfuse traces support conversation review. Evaluation harnesses
+            check behavior against test cases, and an ingestion pipeline
+            updates the knowledge base as documentation changes. These give
+            the team a way to investigate failures and check changes before
+            release.
           </p>
         </div>
       </div>
@@ -116,15 +113,15 @@ export default function AiPlatformCaseStudy() {
             rel="noopener noreferrer"
             className="text-[13.5px] text-steel-700 underline underline-offset-4 hover:text-steel-800"
           >
-            Verified on Upwork, 5.0
+            Read the review on Upwork
           </a>
         </div>
       </Blueprint>
 
       <div className="flex flex-wrap items-center justify-between gap-8 border-t border-divider pt-10">
         <p className="max-w-md text-base leading-[1.7] text-neutral-700">
-          Want AI features that hold up after the demo? That is the exact
-          thing we build.
+          Need an AI feature connected to your own data and workflows?
+          Tell us what it needs to do.
         </p>
         <PrimaryCta href="/contact">Book a call</PrimaryCta>
       </div>

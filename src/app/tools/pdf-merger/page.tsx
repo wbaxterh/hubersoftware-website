@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useCallback } from "react";
-import { Metadata } from "next";
+import { SITE } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Upload, FileText, X, Download, AlertCircle, CheckCircle, ArrowUpDown } from "lucide-react";
@@ -17,7 +17,7 @@ interface FileItem {
 export default function PDFMergerPage() {
   const [files, setFiles] = useState<FileItem[]>([]);
   const [title, setTitle] = useState("");
-  const [author, setAuthor] = useState("HuberSoftware");
+  const [author, setAuthor] = useState<string>(SITE.name);
   const [isProcessing, setIsProcessing] = useState(false);
   const [dragActive, setDragActive] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
@@ -148,7 +148,7 @@ export default function PDFMergerPage() {
   const resetTool = () => {
     setFiles([]);
     setTitle("");
-    setAuthor("HuberSoftware");
+    setAuthor(SITE.name);
     setDownloadUrl(null);
     if (downloadUrl) {
       window.URL.revokeObjectURL(downloadUrl);
@@ -186,7 +186,7 @@ export default function PDFMergerPage() {
           <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <CheckCircle className="w-8 h-8 text-green-600" />
           </div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">PDF Merged Successfully!</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">Your PDF is ready.</h2>
           <p className="text-gray-600 mb-6">
             Your PDF has been created and is ready for download.
           </p>
@@ -200,7 +200,7 @@ export default function PDFMergerPage() {
               Download PDF
             </a>
             <Button onClick={resetTool} variant="outline" className="w-full">
-              Merge Another PDF
+              Merge more files
             </Button>
           </div>
         </div>
@@ -217,8 +217,8 @@ export default function PDFMergerPage() {
             PDF <span className="text-red-600">Merger</span>
           </h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Combine multiple PDF files and images into a single PDF document.
-            High-quality processing powered by our secure cloud API.
+            Combine PDFs and images into one PDF. Choose the file order,
+            upload them to the merge service and download the result.
           </p>
 
           {/* API Status Indicator */}
@@ -229,9 +229,9 @@ export default function PDFMergerPage() {
               apiStatus === 'error' ? 'bg-red-500' : 'bg-gray-300'
             }`}></div>
             <span className="text-sm text-gray-600">
-              {apiStatus === 'healthy' ? 'API Connected' :
-               apiStatus === 'checking' ? 'Checking API...' :
-               apiStatus === 'error' ? 'API Error' : 'API Status Unknown'}
+              {apiStatus === 'healthy' ? 'Merge service is available' :
+               apiStatus === 'checking' ? 'Checking the merge service…' :
+               apiStatus === 'error' ? 'Cannot reach the merge service' : 'Service not checked yet'}
             </span>
             <Button
               variant="ghost"
@@ -239,7 +239,7 @@ export default function PDFMergerPage() {
               onClick={testApiConnection}
               disabled={apiStatus === 'checking'}
             >
-              Test Connection
+              Check service
             </Button>
           </div>
         </div>
@@ -259,12 +259,12 @@ export default function PDFMergerPage() {
             onClick={() => document.getElementById('file-input')?.click()}
           >
             <Upload className="mx-auto mb-4 h-16 w-16 text-gray-400" />
-            <h3 className="text-xl font-semibold mb-2">Drag & Drop Files Here</h3>
+            <h3 className="text-xl font-semibold mb-2">Drop your files here</h3>
             <p className="text-gray-600 mb-4">
-              Support: PDF, PNG, JPG, JPEG, GIF, BMP, TIFF, WEBP
+              Accepted formats: PDF, PNG, JPG, JPEG, GIF, BMP, TIFF and WebP
             </p>
             <Button className="bg-gradient-to-r from-blue-500 to-purple-600 text-white hover:shadow-lg transition-all">
-              Choose Files
+              Choose files
             </Button>
           </div>
           <input
@@ -281,7 +281,7 @@ export default function PDFMergerPage() {
         {files.length > 0 && (
           <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 mb-8">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">
-              Files to Merge ({files.length})
+              Files to merge ({files.length})
             </h3>
             <div className="space-y-3 mb-6">
               {files.map((file, index) => (
@@ -324,18 +324,18 @@ export default function PDFMergerPage() {
 
             {/* Options */}
             <div className="border-t border-gray-200 pt-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">PDF Options</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">PDF options</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                 <div>
                   <label htmlFor="title" className="block text-sm font-medium text-gray-700 mb-1">
-                    Document Title
+                    Document title
                   </label>
                   <Input
                     id="title"
                     type="text"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    placeholder="My Merged Document"
+                    placeholder="My merged document"
                   />
                 </div>
                 <div>
@@ -347,7 +347,7 @@ export default function PDFMergerPage() {
                     type="text"
                     value={author}
                     onChange={(e) => setAuthor(e.target.value)}
-                    placeholder="HuberSoftware"
+                    placeholder={SITE.name}
                   />
                 </div>
               </div>
@@ -357,8 +357,8 @@ export default function PDFMergerPage() {
                 <div className="flex">
                   <AlertCircle className="w-5 h-5 text-blue-600 mt-0.5 mr-3 flex-shrink-0" />
                   <div className="text-sm text-blue-800">
-                    <strong>Privacy & Security:</strong> Files are processed securely and temporarily.
-                    No files are permanently stored - all data is deleted immediately after processing.
+                    <strong>Before you upload:</strong> This tool sends your files to the
+                    merge service for processing. Only upload documents you are authorized to share.
                   </div>
                 </div>
               </div>
@@ -373,12 +373,12 @@ export default function PDFMergerPage() {
                 {isProcessing ? (
                   <>
                     <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent mr-2"></div>
-                    Merging PDF...
+                    Merging files…
                   </>
                 ) : (
                   <>
                     <FileText className="w-4 h-4 mr-2" />
-                    Merge PDF ({files.length} files)
+                    Merge files ({files.length})
                   </>
                 )}
               </Button>
@@ -388,31 +388,31 @@ export default function PDFMergerPage() {
 
         {/* Features */}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Features</h3>
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">How it works</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="flex items-center">
               <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
-              <span className="text-gray-600">Merge unlimited PDFs and images</span>
+              <span className="text-gray-600">Combine PDFs and supported images</span>
             </div>
             <div className="flex items-center">
               <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
-              <span className="text-gray-600">Drag and drop interface</span>
+              <span className="text-gray-600">Drag files in or choose them from your device</span>
             </div>
             <div className="flex items-center">
               <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
-              <span className="text-gray-600">No file size limitations</span>
+              <span className="text-gray-600">Large uploads may exceed service limits</span>
             </div>
             <div className="flex items-center">
               <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
-              <span className="text-gray-600">100% secure and private</span>
+              <span className="text-gray-600">Files are uploaded for processing</span>
             </div>
             <div className="flex items-center">
               <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
-              <span className="text-gray-600">High-quality output</span>
+              <span className="text-gray-600">Set the file order before merging</span>
             </div>
             <div className="flex items-center">
               <div className="w-2 h-2 bg-green-500 rounded-full mr-3"></div>
-              <span className="text-gray-600">Completely free to use</span>
+              <span className="text-gray-600">Free to use, with no account required</span>
             </div>
           </div>
         </div>

@@ -4,9 +4,9 @@ import { Blueprint, Kicker, PrimaryCta, Tag } from "@/components/brand/datum";
 import { JsonLd, breadcrumbs } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
-  title: "Services | Everything a Product Needs, From One Team",
+  title: "Services | Software, AI and Product Development",
   description:
-    "Product engineering, white label engineering for agencies, AI engineering, mobile apps, blockchain, and the brand and sales work no dev shop offers. Three ways to engage: scope sprint, fixed scope build, or retainer.",
+    "Product engineering, AI systems, mobile apps and white-label development. Work directly with our team, with brand and sales support when you need it.",
   alternates: { canonical: "/services" },
 };
 
@@ -15,23 +15,23 @@ const SERVICES = [
     n: "01",
     id: "product-engineering",
     title: "Product engineering",
-    body: "Full stack web platforms with a real backend, a real database and a real deploy pipeline. Vue, React, Node, Fastify, Python, Postgres, AWS. The claims platform we built for Bluegrass had three portals and one API behind them, and it went to production in six months.",
+    body: "Web platforms from architecture through deployment. We build the interface, backend and infrastructure, with tests and a plan for maintenance. The Bluegrass claims platform brought three user portals together behind one API over a six-month engagement.",
     tags: ["ARCHITECTURE", "API DESIGN", "AWS", "CI/CD"],
     proof: { label: "See the Bluegrass build", href: "/work/bluegrass-damage-appraisal" },
   },
   {
     n: "02",
     id: "white-label",
-    title: "White label engineering",
-    body: "We become your engineering department under your brand. Your client relationship, your name on the invoice, our team in the repo. Agencies use us when they have sold more than they can staff, and consultancies use us when a project needs a level of technical depth they do not keep in house. Nobody outside your company ever needs to know.",
-    tags: ["YOUR BRAND", "NDA STANDARD", "SENIOR ONLY"],
+    title: "White-label engineering",
+    body: "Engineering under your agency's brand. You keep the client relationship; we help deliver the software. We agree on communication, access and confidentiality before starting, whether you need extra capacity or help with a difficult technical piece.",
+    tags: ["YOUR BRAND", "AGENCY SUPPORT", "CONFIDENTIALITY"],
     proof: null,
   },
   {
     n: "03",
     id: "ai-engineering",
     title: "AI engineering",
-    body: "Model backed features that hold up in production: retrieval over your own data, agents that touch real systems, evaluation so you know when quality slips. We also use AI in our own build process, which is a large part of why our timelines look the way they do.",
+    body: "AI features connected to your data and workflows. Retrieval, tool-using agents and the evaluations needed to understand where they work and where they fail. We build the permissions, monitoring and human handoffs around the model, too.",
     tags: ["RAG", "AGENTS", "EVALS", "MCP"],
     proof: { label: "See the AI support platform", href: "/work/ai-support-platform" },
   },
@@ -39,15 +39,15 @@ const SERVICES = [
     n: "04",
     id: "mobile-apps",
     title: "Mobile apps",
-    body: "iOS and Android, native or cross platform depending on what the product actually needs. We have shipped our own apps through both stores, so we know where the review process bites.",
+    body: "iOS and Android apps, with a native or cross-platform approach based on the product. Our work on TrickBook includes the app, backend and releases through both app stores.",
     tags: ["REACT NATIVE", "APP STORE", "GOOGLE PLAY"],
-    proof: { label: "See The Trick Book", href: "/work/trick-book" },
+    proof: { label: "See TrickBook", href: "/work/trick-book" },
   },
   {
     n: "05",
     id: "blockchain",
-    title: "Blockchain and web3",
-    body: "Smart contracts, wallet flows and the boring parts nobody talks about, like key handling and indexing. We treat contract code the way it deserves to be treated, with tests and a review before anything touches mainnet.",
+    title: "Blockchain development",
+    body: "Smart contracts, wallet integrations and on-chain data tools. We work through key handling, indexing and testing as part of the design, and define the review needed before a production release.",
     tags: ["SMART CONTRACTS", "WALLETS", "INDEXING"],
     proof: null,
   },
@@ -55,7 +55,7 @@ const SERVICES = [
     n: "06",
     id: "brand-marketing",
     title: "Brand, marketing and sales",
-    body: "The part almost no development shop offers. Kat builds the brand and the launch, Tripp builds the pipeline and the partnerships. If you are a founder without a marketing hire yet, this is the difference between a live product and a product with users.",
+    body: "Kat handles positioning, brand and launch materials. Tripp works on sales and partnerships. Bring them into the project when you need help explaining the product or getting it in front of customers.",
     tags: ["POSITIONING", "LAUNCH", "PARTNERSHIPS"],
     proof: null,
   },
@@ -64,18 +64,18 @@ const SERVICES = [
 const MODELS = [
   {
     kicker: "SCOPE SPRINT",
-    title: "One week, fixed fee",
-    body: "An architecture document, a build plan and a real number. Credited back if you continue with us.",
+    title: "Start with a plan",
+    body: "A focused scoping engagement to define the architecture, first release and budget. We agree on the fee and deliverables up front.",
   },
   {
     kicker: "BUILD",
-    title: "Fixed scope project",
-    body: "A defined release with a defined price and date. Two week increments, staging URL from the first one.",
+    title: "A defined release",
+    body: "An agreed scope, budget and delivery plan. Review working software along the way and discuss changes before they become extra work.",
   },
   {
     kicker: "RETAINER",
     title: "Your product team",
-    body: "Monthly, ongoing. Engineering, brand and sales support as one team. Cancel with thirty days notice.",
+    body: "Ongoing engineering, with brand and sales support as needed. Capacity, priorities and notice terms are set in the agreement.",
   },
 ];
 
@@ -88,14 +88,14 @@ export default function ServicesPage() {
         <div className="flex flex-col gap-6">
           <Kicker className="tracking-label">Services</Kicker>
           <h1 className="font-heading text-5xl font-semibold leading-[1.05] md:text-6xl">
-            Everything a product needs, from one team.
+            Build the product. Keep it working.
           </h1>
         </div>
         <p className="text-[17px] leading-[1.75] text-neutral-700 lg:pt-12">
-          Hire us for one piece or the whole thing. Most clients start with a
-          scope, then keep us on retainer once the first release is out. We
-          also work quietly behind other agencies as their engineering team,
-          and nobody outside your company ever needs to know.
+          Bring us in for a new product, an existing system or one hard
+          technical problem. We also work with agencies that need an
+          engineering partner under their own brand. Start with the work
+          that needs doing, then choose the right engagement.
         </p>
       </div>
 

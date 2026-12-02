@@ -1,9 +1,10 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import { Blueprint, Kicker } from "@/components/brand/datum";
+import { TEAM } from "@/lib/team";
 
 export const metadata: Metadata = {
-  title: "About | A Family Shop With an Enterprise Habit",
+  title: "About | Meet the Huber Team",
   description:
     "Huber Software is Wes, Kat and Tripp Huber: engineering, brand and sales as one accountable team in Long Beach, California. Here is how an engagement runs.",
   alternates: { canonical: "/about" },
@@ -12,53 +13,23 @@ export const metadata: Metadata = {
 const PROCESS = [
   {
     n: "01",
-    title: "Scope in a week",
-    body: "A written architecture, a build order and a number. Yours to keep whether or not you hire us.",
+    title: "Define the work",
+    body: "Start with the problem, the constraints and a useful first release. Agree on the plan and budget before the build.",
   },
   {
     n: "02",
     title: "Build in the open",
-    body: "Two week increments, a live staging URL from week one, and a standing call so nothing is a surprise.",
+    body: "Review working software as it takes shape. Use a staging environment and regular check-ins to catch problems early.",
   },
   {
     n: "03",
     title: "Launch properly",
-    body: "Production infrastructure, monitoring, and Kat on the brand and the announcement if you want it.",
+    body: "Plan the deployment, monitoring and handoff. Bring in Kat for brand and launch work when the project needs it.",
   },
   {
     n: "04",
     title: "Stay or hand off",
-    body: "We keep maintaining it, or we document it and train your team. Both are fine. Hostage taking is not a business model.",
-  },
-];
-
-const TEAM = [
-  {
-    name: "Wes Huber",
-    role: "FOUNDER, SOFTWARE AND AI",
-    body: "Software engineer, product manager and AI engineer. Ten years of production work across web, mobile and blockchain. Rated five stars by clients on every platform engagement.",
-    image: "/team/wes.webp",
-    links: [
-      { label: "GitHub", href: "https://github.com/wbaxterh" },
-      {
-        label: "Upwork",
-        href: "https://www.upwork.com/freelancers/~01387050d017e0878f",
-      },
-    ],
-  },
-  {
-    name: "Kathleen Huber",
-    role: "BRAND AND MARKETING",
-    body: "Positioning, brand systems and go to market. Kat writes the words your customers read and builds the campaigns that get them there.",
-    image: "/team/kat.webp",
-    links: [],
-  },
-  {
-    name: "Tripp Huber",
-    role: "PARTNERSHIPS AND SALES",
-    body: "Channel partnerships, reseller relationships and direct sales. Tripp is why several of our builds had customers waiting on day one.",
-    image: "/team/tripp.webp",
-    links: [],
+    body: "Keep us involved for ongoing work, or hand the code and documentation to your team. Plan for either from the start.",
   },
 ];
 
@@ -70,7 +41,7 @@ export default function AboutPage() {
         <div className="flex flex-col gap-6">
           <Kicker className="tracking-label">About</Kicker>
           <h1 className="font-heading text-5xl font-semibold leading-[1.05] md:text-6xl">
-            A family shop with an enterprise habit.
+            A family team. Built around the work.
           </h1>
           <figure className="mt-4 flex flex-col gap-3">
             <Blueprint className="relative aspect-[3/2] bg-neutral-100">
@@ -89,24 +60,21 @@ export default function AboutPage() {
         </div>
         <div className="flex flex-col gap-5 text-[17px] leading-[1.75] text-neutral-700 lg:pt-12">
           <p>
-            Huber Software started because Wes kept getting hired to rescue
-            software that had been built to demo, not to run. Somebody had
-            shipped a pretty front end with no tests, no pipeline and no plan
-            for the second thousand users. Fixing that costs more than doing
-            it properly the first time.
+            We are Wes, Kat and Tripp Huber. We bring engineering, brand
+            and sales together in one small team. Some projects need all
+            three. Others need an engineer who can get into the code and
+            work through a difficult problem.
           </p>
           <p>
-            So we work the way a real product team works. Architecture first,
-            then the build, then the deploy pipeline, then the brand and the
-            launch. We use AI heavily in how we build, which is why a team of
-            three can move at the pace of a much larger one, but the
-            discipline underneath is ordinary enterprise practice. Reviewed
-            code, versioned infrastructure, monitoring, documentation you can
-            hand to the next person.
+            We build our own products as well as client software, so the
+            work includes what happens after launch. Deployments, support
+            and the next release all matter. We use AI throughout the build
+            process, with code review and testing still part of the job.
           </p>
           <p>
-            We are small on purpose. You talk to the people doing the work,
-            every time.
+            You work directly with the people doing the work. We explain
+            the tradeoffs, show progress and tell you when the plan needs
+            to change.
           </p>
         </div>
       </div>

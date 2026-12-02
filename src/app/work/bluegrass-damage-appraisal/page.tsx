@@ -7,7 +7,7 @@ import { UPWORK_PROFILE_URL } from "@/lib/stats";
 export const metadata: Metadata = {
   title: "Bluegrass Damage Appraisal Case Study | Claims Platform on AWS",
   description:
-    "How a three portal claims management platform went from empty repo to production on AWS in six months: one backend API, portals for appraisers, adjusters and clients, and CI/CD that ships fixes the same day.",
+    "A claims platform delivered over six months, with one backend API, portals for appraisers, adjusters and clients, and AWS infrastructure with automated deployments.",
   alternates: { canonical: "/work/bluegrass-damage-appraisal" },
 };
 
@@ -15,7 +15,7 @@ const FACTS = [
   ["ENGAGEMENT", "Six months, fixed price"],
   ["SHAPE", "One API, three portals"],
   ["INFRASTRUCTURE", "AWS with CI/CD pipelines"],
-  ["REVIEW", "5.0 on Upwork, verified"],
+  ["REVIEW", "Client review on Upwork"],
 ];
 
 const STACK = ["NEXT.JS", "NODE", "AWS", "CI/CD", "WEWEB", "XANO"];
@@ -37,9 +37,8 @@ export default function BluegrassCaseStudy() {
         </h1>
         <p className="max-w-2xl text-lg leading-[1.7] text-neutral-700">
           Bluegrass Damage Appraisal runs vehicle damage claims across
-          appraisers, adjusters and end clients. They needed one system where
-          three very different kinds of users could do their jobs without
-          emailing spreadsheets at each other.
+          appraisers, adjusters and end clients. The project brought those
+          workflows into one system, with a separate portal for each role.
         </p>
       </div>
 
@@ -70,14 +69,14 @@ export default function BluegrassCaseStudy() {
       <div className="flex flex-col gap-10 text-[16px] leading-[1.75] text-neutral-700">
         <div>
           <h2 className="mb-3 font-heading text-3xl font-semibold text-ink">
-            The opportunity
+            The problem
           </h2>
           <p>
-            Claims work is coordination work. An appraiser inspects, an
-            adjuster decides, a client waits for news, and every handoff
-            between them is a place information goes to die. The business had
-            outgrown the tools it started with, and off the shelf claims
-            software either did too much or the wrong things.
+            Each claim moves between people with different responsibilities.
+            Appraisers need to capture inspections, adjusters need to review
+            them, and clients need status updates. The platform needed to
+            support those handoffs without maintaining separate copies of
+            the same claim.
           </p>
         </div>
         <div>
@@ -87,16 +86,14 @@ export default function BluegrassCaseStudy() {
           <p className="mb-4">
             We scoped the architecture first: one backend API as the single
             source of truth, and three separate portals shaped around how each
-            role actually works. Appraisers get scheduling and inspection
+            role works. Appraisers get scheduling and inspection
             capture. Adjusters get review queues and decisions. Clients get
             status without phone calls.
           </p>
           <p>
-            The unglamorous parts got the same care as the screens. AWS
-            infrastructure defined properly, CI/CD pipelines from the first
-            month, and a staging environment the client could click through
-            while we built. When production issues came up after launch, the
-            pipeline let us ship the fix the same day the problem showed up.
+            The work included AWS infrastructure, CI/CD pipelines and a
+            staging environment the client could review during the build.
+            That deployment setup also supported fixes after launch.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             {STACK.map((t) => (
@@ -106,16 +103,13 @@ export default function BluegrassCaseStudy() {
         </div>
         <div>
           <h2 className="mb-3 font-heading text-3xl font-semibold text-ink">
-            The impact
+            The delivery
           </h2>
           <p>
-            Six months from empty repo to a production platform processing
-            real claims, delivered on a fixed price. At handoff we
-            transferred both repositories with 300 commits of history and a
-            full delivery summary, and the client&apos;s team is building on
-            that codebase today. The engagement is public on Upwork with a
-            5.0 rating and a completed contract, so you do not have to take
-            our word for any of this.
+            The six-month engagement delivered the backend, three portals
+            and deployment infrastructure at a fixed price. Handoff included
+            both repositories, their commit history and a delivery summary.
+            The client&apos;s review is below.
           </p>
         </div>
 
@@ -158,7 +152,7 @@ export default function BluegrassCaseStudy() {
             rel="noopener noreferrer"
             className="text-[13.5px] text-steel-700 underline underline-offset-4 hover:text-steel-800"
           >
-            Verified on Upwork, 5.0
+            Read the review on Upwork
           </a>
         </div>
       </Blueprint>
@@ -166,8 +160,8 @@ export default function BluegrassCaseStudy() {
       {/* CTA */}
       <div className="flex flex-wrap items-center justify-between gap-8 border-t border-divider pt-10">
         <p className="max-w-md text-base leading-[1.7] text-neutral-700">
-          Have a platform like this in your head, or a build like this going
-          sideways? Thirty minutes with Wes gets you a straight answer.
+          Building a platform with several user roles, or untangling one
+          that already exists? Tell us where you need help.
         </p>
         <PrimaryCta href="/contact">Book a call</PrimaryCta>
       </div>

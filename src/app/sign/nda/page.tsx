@@ -35,7 +35,7 @@ function GatedNdaContent() {
 
   useEffect(() => {
     if (!inviteId) {
-      setPasswordError("No invite ID provided. Please use the link sent to you.");
+      setPasswordError("This link is missing its invite ID. Use the full link you were sent.");
     }
   }, [inviteId]);
 
@@ -203,8 +203,8 @@ function GatedNdaContent() {
             Mutual Non-Disclosure Agreement
           </h1>
           <p className="text-neutral-700 max-w-2xl mx-auto">
-            Review the agreement and sign below. You will get your executed
-            copy immediately, and both parties receive one by email.
+            Review the agreement and sign below if you agree to its terms.
+            After signing, save the signed PDF and document ID for your records.
           </p>
         </div>
       </section>
@@ -243,7 +243,7 @@ function GatedNdaContent() {
                 <form onSubmit={handleSign} className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium mb-1">
-                      Full Name <span className="text-red-500">*</span>
+                      Full name <span className="text-red-500">*</span>
                     </label>
                     <Input
                       type="text"
@@ -278,7 +278,7 @@ function GatedNdaContent() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-1">
-                      Typed Signature <span className="text-red-500">*</span>
+                      Typed signature <span className="text-red-500">*</span>
                     </label>
                     <Input
                       type="text"

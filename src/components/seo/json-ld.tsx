@@ -65,7 +65,7 @@ export function orgGraph() {
         sameAs: SITE.sameAs,
         makesOffer: [
           "Product engineering",
-          "White label engineering",
+          "White-label engineering",
           "AI engineering",
           "Mobile app development",
           "Blockchain development",

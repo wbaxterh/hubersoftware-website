@@ -3,11 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { Blueprint, Kicker } from "@/components/brand/datum";
 import { JsonLd, breadcrumbs } from "@/components/seo/json-ld";
+import { HELIO, TRICKBOOK } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "Work | Platforms We Built and Still Maintain",
+  title: "Work | Products and Client Platforms",
   description:
-    "Case studies with receipts: a claims platform with three portals on AWS, a consumer app live on both stores, and a production AI support platform. Every claim links to its source.",
+    "A look at Helio, TrickBook, the Bluegrass claims platform and an AI support system. What we built, how it works and links to the products and client reviews.",
   alternates: { canonical: "/work" },
 };
 
@@ -20,28 +21,28 @@ const STUDIES: Array<{
   facts: string[];
   image?: string;
   alt?: string;
+  imageNote?: string;
 }> = [
   {
     kicker: "OUR PRODUCT",
     title: "Helio",
     href: "/work/helio",
     label: "HELIO",
-    summary:
-      "AI powered machine monitoring for American manufacturers. Our own industrial IoT product: hardware in the plant, intelligence on top, downtime caught before it costs a shift.",
-    facts: ["INDUSTRIAL IOT", "AI MONITORING", "LIVE"],
-    image: "/work/helio.webp",
-    alt: "helioiot.com homepage: Helio makes machines make sense",
+    summary: HELIO.summary,
+    facts: ["HLINK + HVIEW", "MACHINE MONITORING", HELIO.trial.toUpperCase()],
+    image: HELIO.screens[0].image,
+    alt: HELIO.screens[0].alt,
+    imageNote: HELIO.demoLabel,
   },
   {
     kicker: "OUR PRODUCT",
-    title: "The Trick Book",
+    title: TRICKBOOK.name,
     href: "/work/trick-book",
     label: "TRICK BOOK APP",
-    summary:
-      "Our own consumer platform for action sports, taken from idea to both app stores to marketing, with AI companions as the flagship feature.",
-    facts: ["APP STORE", "GOOGLE PLAY", "3,800+ SPOTS"],
+    summary: TRICKBOOK.summary,
+    facts: ["APP STORE", "GOOGLE PLAY", `${TRICKBOOK.mappedSpots} SPOTS`],
     image: "/work/trick-book.webp",
-    alt: "thetrickbook.com homepage: your board, your data, your crew",
+    alt: "TrickBook website preview",
   },
   {
     kicker: "CLIENT PLATFORM",
@@ -49,8 +50,8 @@ const STUDIES: Array<{
     href: "/work/bluegrass-damage-appraisal",
     label: "CLAIMS PLATFORM",
     summary:
-      "A claim management platform: one backend API, three user portals, AWS infrastructure and CI/CD, shipped to production in six months.",
-    facts: ["6 MONTHS", "3 PORTALS", "5.0 REVIEW"],
+      "A claims platform delivered over six months: one backend API, three user portals and AWS infrastructure with automated deployments.",
+    facts: ["6 MONTHS", "3 PORTALS", "CLIENT REVIEW"],
     image: "/work/bluegrass-claims.webp",
     alt: "Bluegrass Damage Appraisal admin portal: the claims management table",
   },
@@ -60,7 +61,7 @@ const STUDIES: Array<{
     href: "/work/ai-support-platform",
     label: "AI PLATFORM",
     summary:
-      "A production LangGraph orchestrator serving voice and chat support for a consumer software company, with retrieval, evals and secure account operations.",
+      "A LangGraph-based support platform for voice and chat, with knowledge retrieval, controlled account operations and conversation evaluations.",
     facts: ["VOICE + CHAT", "RAG", "EVALS"],
   },
 ];
@@ -73,13 +74,13 @@ export default function WorkPage() {
         <div className="flex flex-col gap-6">
           <Kicker className="tracking-label">Selected work</Kicker>
           <h1 className="font-heading text-5xl font-semibold leading-[1.05] md:text-6xl">
-            Built, shipped, still running.
+            The work, explained.
           </h1>
         </div>
         <p className="text-[17px] leading-[1.75] text-neutral-700 lg:pt-12">
-          We only show work we can stand behind with receipts. Client stories
-          link the verified review they came from, and our own products link
-          the live thing itself.
+          Our own products sit alongside client platforms here. Each case
+          study explains what we built and links to the product or client
+          review where it is public.
         </p>
       </div>
 
@@ -88,13 +89,13 @@ export default function WorkPage() {
           <Link key={s.href} href={s.href} className="group">
             <Blueprint className="grid gap-px bg-divider md:grid-cols-[1.1fr_2fr]">
               {s.image ? (
-                <div className="relative min-h-[180px]">
+                <div className="relative min-h-[180px] overflow-hidden">
                   <Image
                     src={s.image}
                     alt={s.alt ?? s.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 35vw"
-                    className="object-cover object-top"
+                    className={s.imageNote ? "bg-steel-900 object-contain" : "object-cover object-top"}
                   />
                 </div>
               ) : (
@@ -115,6 +116,7 @@ export default function WorkPage() {
                   <p className="max-w-2xl text-[15px] leading-[1.7] text-neutral-700">
                     {s.summary}
                   </p>
+                  {s.imageNote && <p className="text-xs text-neutral-600">{s.imageNote}</p>}
                 </div>
                 <div className="flex flex-wrap gap-x-8 gap-y-2">
                   {s.facts.map((f) => (

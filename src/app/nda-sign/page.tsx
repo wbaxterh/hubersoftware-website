@@ -161,9 +161,9 @@ export default function NDASignPage() {
               Mutual Non-Disclosure Agreement
             </h1>
             <p className="text-neutral-700 max-w-2xl mx-auto">
-              Before we talk details, both sides deserve protection. This
-              mutual NDA covers what you share with us and what we share with
-              you. Review it, sign it, and download your executed copy.
+              Review the mutual NDA between you and Huber Software. It covers
+              confidential information shared in either direction. Read the
+              agreement, then sign below if you agree to its terms.
             </p>
           </div>
         </div>
@@ -204,7 +204,7 @@ export default function NDASignPage() {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium mb-1">
-                      Full Name <span className="text-red-500">*</span>
+                      Full name <span className="text-red-500">*</span>
                     </label>
                     <Input
                       id="name"
@@ -247,7 +247,7 @@ export default function NDASignPage() {
 
                   <div>
                     <label htmlFor="signature" className="block text-sm font-medium mb-1">
-                      Typed Signature <span className="text-red-500">*</span>
+                      Typed signature <span className="text-red-500">*</span>
                     </label>
                     <Input
                       id="signature"
@@ -286,9 +286,8 @@ export default function NDASignPage() {
 
                 <div className="mt-6 pt-4 border-t border-divider">
                   <p className="text-xs text-neutral-600 text-center">
-                    By signing, you agree to the terms of this Mutual
-                    Non-Disclosure Agreement. You can download your executed
-                    copy immediately, and a copy goes to both parties by email.
+                    By signing, you agree to the terms above. After signing,
+                    save the signed PDF and document ID for your records.
                   </p>
                 </div>
               </div>

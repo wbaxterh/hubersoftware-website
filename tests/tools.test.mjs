@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 test('built tools catalog includes Backscroll with accurate beta/free/Pro disclosures and crawlable links', async () => {
   const html = await readFile('.next/server/app/tools.html', 'utf8');
   assert.ok(html.includes('id="backscroll"'));
-  for (const name of ['Backscroll', 'Helio', 'The Trick Book', 'PDF Merger', 'NDA Signing']) assert.ok(html.includes(name));
+  for (const name of ['Backscroll', 'Helio', 'TrickBook', 'PDF Merger', 'NDA Signing']) assert.ok(html.includes(name));
   for (const href of ['https://backscroll.hubersoftware.com/', 'https://backscroll.hubersoftware.com/install.html']) assert.ok(html.includes(`href="${href}"`));
   for (const copy of ['PUBLIC BETA', '1,000 messages per export', 'paid Pro', 'not a Chrome Web Store listing', 'Discord account risk']) assert.ok(html.includes(copy));
   assert.ok(!html.includes('github.com/wbaxterh/backscroll'), 'Do not expose a private repository as a download or open-source tool.');

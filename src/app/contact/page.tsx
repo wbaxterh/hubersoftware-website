@@ -4,9 +4,9 @@ import { SITE } from "@/lib/site";
 import { ContactForm } from "./contact-form";
 
 export const metadata: Metadata = {
-  title: "Contact | Thirty Minutes With Wes",
+  title: "Contact | Talk With Wes",
   description:
-    "No deck and no discovery fee. Tell us what you are trying to ship and get a straight answer on scope, cost and fit, usually the same business day.",
+    "Tell Wes what you are building, what needs fixing and where you need help. Start a conversation about the scope, budget and next step.",
   alternates: { canonical: "/contact" },
 };
 
@@ -18,13 +18,12 @@ export default function ContactPage() {
         <div className="flex flex-col gap-6">
           <Kicker className="tracking-label">Contact</Kicker>
           <h1 className="font-heading text-5xl font-semibold leading-[1.05] md:text-[56px]">
-            Thirty minutes with Wes.
+            Tell me what you are building.
           </h1>
           <p className="max-w-md text-[17px] leading-[1.75] text-neutral-700">
-            No deck and no discovery fee. Tell us what you are trying to ship
-            and you will get a straight answer on scope, cost and whether we
-            are the right shop for it. If we are not, we will say so and point
-            you somewhere better.
+            A rough outline is enough to start. Tell me what you need,
+            what you have tried and any deadline or budget I should know
+            about. I will read it and we can work out the next step.
           </p>
         </div>
 
@@ -53,9 +52,9 @@ export default function ContactPage() {
           </div>
           <div className="flex flex-col gap-1.5 bg-ground px-6 py-5">
             <div className="font-heading text-[10px] font-semibold tracking-kicker text-neutral-600">
-              TYPICAL REPLY
+              WORK DIRECTLY WITH
             </div>
-            <div className="text-[15.5px]">Same business day</div>
+            <div className="text-[15.5px]">Wes Huber</div>
           </div>
         </Blueprint>
 

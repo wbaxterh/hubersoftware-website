@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 const NEEDS = [
   "A new product",
   "Rescue an existing build",
-  "White label for my agency",
+  "White-label engineering",
   "AI features",
   "Not sure yet",
 ];
@@ -68,11 +68,12 @@ export function ContactForm() {
     return (
       <div className="flex flex-col gap-4 py-10">
         <div className="font-heading text-3xl font-semibold">
-          Got it. Talk soon.
+          {SITE.formEndpoint ? "Message sent." : "Finish sending in your email app."}
         </div>
         <p className="text-[15.5px] leading-[1.7] text-neutral-700">
-          Wes will reply from {SITE.email}, usually the same day. If it is
-          urgent, email him directly and say so in the subject line.
+          {SITE.formEndpoint
+            ? `Thanks for the details. I will reply from ${SITE.email}.`
+            : `Your email app should open with the message ready to send. If it does not, email ${SITE.email} directly.`}
         </p>
       </div>
     );
@@ -106,7 +107,7 @@ export function ContactForm() {
         </label>
         <label className="flex flex-col gap-2.5">
           <span className="font-heading text-[10px] font-semibold tracking-kicker text-neutral-600">
-            COMPANY
+            COMPANY (OPTIONAL)
           </span>
           <input
             type="text"
@@ -171,8 +172,7 @@ export function ContactForm() {
 
       {status === "error" && (
         <p className="text-sm text-red-700">
-          Something went wrong sending that. Email {SITE.email} directly and
-          we will take it from there.
+          The message did not send. Try again or email {SITE.email} directly.
         </p>
       )}
 
@@ -181,7 +181,7 @@ export function ContactForm() {
         disabled={status === "sending"}
         className="button-motion mt-2 inline-flex items-center gap-2 self-start bg-steel px-8 py-4 font-heading text-[15px] font-semibold text-ground hover:bg-steel-600 disabled:opacity-60"
       >
-        {status === "sending" ? "Sending…" : "Send and book a call"}
+        {status === "sending" ? "Sending…" : SITE.formEndpoint ? "Send message" : "Open email draft"}
       </button>
     </form>
   );

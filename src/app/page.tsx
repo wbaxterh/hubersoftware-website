@@ -12,6 +12,8 @@ import {
 import { STATS } from "@/lib/stats";
 import { SITE } from "@/lib/site";
 import { Reveal } from "@/components/brand/reveal";
+import { HELIO, TRICKBOOK } from "@/lib/products";
+import { TEAM } from "@/lib/team";
 
 export const metadata: Metadata = {
   title: { absolute: `${SITE.name} | ${SITE.tagline}` },
@@ -19,11 +21,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const TRUSTED_BY = [
+const CLIENTS = [
   "Bluegrass Damage Appraisal",
   "TechInnovators",
   "Interact Brands",
-  "The Trick Book",
 ];
 
 const WORK: Array<{
@@ -34,54 +35,35 @@ const WORK: Array<{
   body: string;
   image?: string;
   alt?: string;
+  imageNote?: string;
 }> = [
   {
     kicker: "OUR PRODUCT",
     title: "Helio",
     href: "/work/helio",
     label: "HELIO",
-    body: "AI powered machine monitoring for American manufacturers, built and run by us. Every architecture call we recommend to you is one we already live with ourselves, from edge hardware to the models on top.",
-    image: "/work/helio.webp",
-    alt: "helioiot.com homepage: Helio makes machines make sense",
+    body: HELIO.summary,
+    image: HELIO.screens[0].image,
+    alt: HELIO.screens[0].alt,
+    imageNote: HELIO.demoLabel,
   },
   {
     kicker: "OUR PRODUCT",
-    title: "The Trick Book",
+    title: TRICKBOOK.name,
     href: "/work/trick-book",
     label: "TRICK BOOK APP",
-    body: "A trick progression platform for skateboarders, snowboarders, BMX riders and surfers. Live on the App Store and Google Play, with a spot map of 3,800+ locations and AI companions that know your progression.",
+    body: TRICKBOOK.summary,
     image: "/work/trick-book.webp",
-    alt: "thetrickbook.com homepage: your board, your data, your crew",
+    alt: "TrickBook website preview",
   },
   {
     kicker: "CLIENT PLATFORM",
     title: "Bluegrass Damage Appraisal",
     href: "/work/bluegrass-damage-appraisal",
     label: "CLAIMS PLATFORM",
-    body: "A claim management platform built over six months. One backend API, three separate user portals for appraisers, adjusters and clients, AWS infrastructure and CI/CD pipelines that let us ship the same day a problem shows up.",
+    body: "A claims platform delivered over six months. One backend API, separate portals for appraisers, adjusters and clients, and AWS infrastructure with automated deployments.",
     image: "/work/bluegrass-claims.webp",
     alt: "Bluegrass Damage Appraisal admin portal: the claims management table",
-  },
-];
-
-const TEAM = [
-  {
-    name: "Wes Huber",
-    role: "FOUNDER, SOFTWARE AND AI",
-    body: "Formally trained software engineer, product manager and AI engineer. Ten years of taking things from a sketch to a production platform other people depend on. He does the architecture, writes the code and owns the deploy.",
-    image: "/team/wes.webp",
-  },
-  {
-    name: "Kathleen Huber",
-    role: "BRAND AND MARKETING",
-    body: "Kat makes sure the thing we build is something people understand and want. Positioning, naming, brand system, launch copy and the campaigns after launch.",
-    image: "/team/kat.webp",
-  },
-  {
-    name: "Tripp Huber",
-    role: "PARTNERSHIPS AND SALES",
-    body: "Tripp finds the partners and the customers. If your product needs distribution as much as it needs code, this is the part most engineering firms cannot help you with.",
-    image: "/team/tripp.webp",
   },
 ];
 
@@ -126,10 +108,10 @@ export default function Home() {
             </h1>
             <div className="hero-rule" aria-hidden="true" />
             <p className="hero-enter hero-lede max-w-lg text-lg leading-[1.7] text-neutral-700">
-              We are a family of three who cover a whole product between us.
-              Wes builds it, Kat gives it a brand and an audience, Tripp opens
-              the doors. You get a working platform in production, not a
-              prototype and an invoice.
+              We build software and help turn it into a business. Wes leads
+              the engineering, Kat handles brand and marketing, and Tripp
+              handles sales and partnerships. A family team in Long Beach,
+              working directly with founders and agencies.
             </p>
             <div className="hero-enter hero-actions flex flex-wrap items-center gap-5">
               <PrimaryCta href="/contact">Book a call with Wes</PrimaryCta>
@@ -163,12 +145,12 @@ export default function Home() {
       <section className="border-y border-divider bg-surface">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-10 gap-y-3 px-5 py-6 md:px-10">
           <span className="font-heading text-[10.5px] font-semibold uppercase tracking-kicker text-neutral-600">
-            Trusted by
+            Client work
           </span>
-          {TRUSTED_BY.map((name, i) => (
+          {CLIENTS.map((name, i) => (
             <span key={name} className="flex items-center gap-10">
               <span className="text-[15px] text-neutral-700">{name}</span>
-              {i < TRUSTED_BY.length - 1 && (
+              {i < CLIENTS.length - 1 && (
                 <span className="hidden h-3.5 w-px bg-divider sm:block" />
               )}
             </span>
@@ -180,7 +162,7 @@ export default function Home() {
       <section className="mx-auto w-full max-w-6xl px-5 py-20 md:px-10 md:py-24">
         <SectionHeader
           kicker="Selected work"
-          title="Three things we built and still maintain."
+          title="Our products and client work."
         />
         <div className="mt-12 grid gap-7 md:grid-cols-3">
           {WORK.map((w, i) => (
@@ -192,7 +174,7 @@ export default function Home() {
                     alt={w.alt ?? w.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover object-top"
+                    className={w.imageNote ? "bg-steel-900 object-contain" : "object-cover object-top"}
                   />
                 </Blueprint>
               ) : (
@@ -212,6 +194,7 @@ export default function Home() {
                 <p className="text-[14.5px] leading-[1.7] text-neutral-700">
                   {w.body}
                 </p>
+                {w.imageNote && <p className="text-xs text-neutral-600">{w.imageNote}</p>}
               </div>
             </Link>
           ))}
@@ -278,7 +261,7 @@ export default function Home() {
           ))}
         </Blueprint>
         <p className="mt-5 text-[13.5px] text-neutral-600">
-          Quotes are from verified reviews on{" "}
+          Excerpts from client reviews on{" "}
           <a
             href="https://www.upwork.com/freelancers/~01387050d017e0878f"
             target="_blank"
@@ -287,7 +270,7 @@ export default function Home() {
           >
             Wes&apos;s Upwork profile
           </a>
-          , where the rating is 5.0 across 86 jobs.
+          .
         </p>
       </section>
 
@@ -299,9 +282,9 @@ export default function Home() {
               Tell us what you are trying to ship.
             </h2>
             <p className="text-base leading-[1.7] text-neutral-700">
-              Thirty minutes with Wes, no deck, no discovery fee. You will
-              leave with a straight answer on scope, cost and whether we are
-              the right shop for it.
+              Start with a conversation with Wes. We will talk through the
+              problem, what a useful first release looks like and whether
+              we are a good fit.
             </p>
           </div>
           <PrimaryCta href="/contact" className="px-9 py-[18px] text-base">

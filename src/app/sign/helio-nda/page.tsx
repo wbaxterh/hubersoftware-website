@@ -51,7 +51,7 @@ function HelioNDAContent() {
   // Check if we have an invite ID
   useEffect(() => {
     if (!inviteId) {
-      setPasswordError("No invite ID provided. Please use the link sent to you.");
+      setPasswordError("This link is missing its invite ID. Use the full link you were sent.");
     }
   }, [inviteId]);
 
@@ -139,7 +139,7 @@ function HelioNDAContent() {
             <div className="text-center mb-8">
               <h1 className="text-2xl font-bold text-gray-900">Helio NDA</h1>
               <p className="text-gray-600 mt-2">
-                Enter the password provided to you to access the Non-Disclosure Agreement.
+                Enter the access code you were sent to review the Helio NDA.
               </p>
             </div>
 
@@ -154,7 +154,7 @@ function HelioNDAContent() {
                     htmlFor="password"
                     className="block text-sm font-medium text-gray-700 mb-2"
                   >
-                    Password
+                    Access code
                   </label>
                   <input
                     type="password"
@@ -162,7 +162,7 @@ function HelioNDAContent() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
-                    placeholder="Enter password"
+                    placeholder="Enter access code"
                     required
                     autoFocus
                   />
@@ -178,7 +178,7 @@ function HelioNDAContent() {
                     )}
                     {attemptsRemaining === 0 && (
                       <p className="text-red-600 text-xs mt-1">
-                        Account locked. Please wait 15 minutes.
+                        No attempts remaining. Contact the person who sent your invite.
                       </p>
                     )}
                   </div>
@@ -295,13 +295,13 @@ function HelioNDAContent() {
 
           {/* Signing Form */}
           <div className="bg-white rounded-2xl shadow-xl p-8">
-            <h2 className="text-xl font-bold text-gray-900 mb-6">Sign the Agreement</h2>
+            <h2 className="text-xl font-bold text-gray-900 mb-6">Sign the agreement</h2>
 
             <form onSubmit={handleSign} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                    Full Legal Name *
+                    Full legal name *
                   </label>
                   <input
                     type="text"
@@ -316,7 +316,7 @@ function HelioNDAContent() {
 
                 <div>
                   <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                    Email Address *
+                    Email address *
                   </label>
                   <input
                     type="email"
@@ -332,7 +332,7 @@ function HelioNDAContent() {
 
               <div>
                 <label htmlFor="company" className="block text-sm font-medium text-gray-700 mb-2">
-                  Company (Optional)
+                  Company (optional)
                 </label>
                 <input
                   type="text"
@@ -346,7 +346,7 @@ function HelioNDAContent() {
 
               <div>
                 <label htmlFor="signature" className="block text-sm font-medium text-gray-700 mb-2">
-                  Typed Signature *
+                  Typed signature *
                 </label>
                 <input
                   type="text"
@@ -409,9 +409,11 @@ function HelioNDAContent() {
             </svg>
           </div>
 
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">Agreement Signed</h1>
+          <h1 className="text-2xl font-bold text-gray-900 mb-4">Agreement signed</h1>
           <p className="text-gray-600 mb-6">
-            Thank you for signing the Non-Disclosure Agreement. A copy has been sent to your email address.
+            Your signed agreement has been recorded. Keep the document ID
+            below for your records. Contact the person who sent your invite
+            if you need a copy.
           </p>
 
           <div className="bg-gray-50 rounded-lg p-4 mb-6">
@@ -423,7 +425,7 @@ function HelioNDAContent() {
             href="/"
             className="inline-block bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition"
           >
-            Return to Home
+            Return home
           </Link>
         </div>
       </div>

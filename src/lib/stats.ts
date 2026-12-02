@@ -1,4 +1,4 @@
-// Every number shown on the site lives here with its receipt (S2.3.1).
+// Stable portfolio facts. Volatile third-party profile totals are not cached here.
 export type Stat = {
   value: string;
   label: string;
@@ -17,19 +17,12 @@ export const STATS: Stat[] = [
   {
     value: "6 mo",
     label:
-      "from empty repo to a claims platform with three portals, live on AWS",
+      "to deliver the Bluegrass claims platform with three portals",
     sourceUrl: "/work/bluegrass-damage-appraisal",
   },
   {
     value: "3",
-    label: "people, one accountable team, no account manager in between",
+    label: "people covering engineering, brand and sales",
     sourceUrl: "/about",
   },
-];
-
-export const UPWORK_STATS: Stat[] = [
-  { value: "100%", label: "job success on Upwork", sourceUrl: UPWORK_PROFILE_URL },
-  { value: "Top Rated Plus", label: "Upwork standing", sourceUrl: UPWORK_PROFILE_URL },
-  { value: "86", label: "completed jobs", sourceUrl: UPWORK_PROFILE_URL },
-  { value: "740+", label: "tracked hours", sourceUrl: UPWORK_PROFILE_URL },
 ];

@@ -12,9 +12,10 @@ const COMPANY_LINKS = [
 
 const SERVICE_LINKS = [
   { name: "Product engineering", href: "/services#product-engineering" },
-  { name: "White label engineering", href: "/services#white-label" },
+  { name: "White-label engineering", href: "/services#white-label" },
   { name: "AI engineering", href: "/services#ai-engineering" },
-  { name: "Mobile and web3", href: "/services#mobile-apps" },
+  { name: "Mobile apps", href: "/services#mobile-apps" },
+  { name: "Blockchain development", href: "/services#blockchain" },
 ];
 
 export function Footer() {
@@ -30,8 +31,8 @@ export function Footer() {
               {SITE.tagline}
             </p>
             <p className="max-w-xs text-[14.5px] leading-relaxed text-neutral-400">
-              A family of three covering engineering, brand and sales. Ten
-              years of production software behind it.
+              A family team in Long Beach. Software and AI, with brand,
+              marketing and sales support when you need it.
             </p>
           </div>
 
