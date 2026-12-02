@@ -33,7 +33,7 @@ HuberSoftware provides professional software development services including:
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 22+ recommended (browser test tooling requires at least Node.js 20)
 - npm or yarn
 
 ### Getting Started
@@ -108,6 +108,18 @@ npm run lint
 ## Tools catalog checks
 
 After `npm run build`, run `npm run test:tools` to verify the generated `/tools` page, its canonical/social metadata, publisher-linked collection schema, and Backscroll's public-beta/free/Pro disclosures. Backscroll links to its own product site and manual-install guide; its private source repository is not a public download.
+
+## Brand and motion
+
+The tagline, headline lines and social-image version live in `src/lib/site.ts`. The original steel, navy and neutral color tokens are unchanged. Shared frames use hairline borders without decorative corner crosses.
+
+`public/og.svg` is the editable social-card source. With a local preview running at `http://127.0.0.1:4323`, run `npm run brand:social` to render `public/og.png` using the site's existing fonts. Pass a different loopback preview URL as an argument if needed.
+
+The hero uses a short, staged headline entrance. A single `SiteMotion` observer adds one-time scroll reveals; images and links have restrained hover responses. Content is visible in server HTML and without JavaScript. Reduced-motion preferences disable decorative motion, and keyboard focus always reveals its target. There is no animation framework, looping background effect or scroll hijacking.
+
+After building, run `npm test` for brand/catalog checks and `npm run test:browser` for responsive layouts, motion, keyboard navigation and progressive-enhancement checks. Install the test browser once with `npx playwright install chromium`. Browser testing is development-only.
+
+Set `PLAYWRIGHT_BASE_URL` to a running preview or the production URL to run those read-only browser checks without starting a local server. They do not submit contact forms or make purchases.
 
 ## PDF Merger Tool
 

@@ -25,6 +25,7 @@ export function orgGraph() {
           height: 512,
         },
         description: SITE.description,
+        slogan: SITE.tagline,
         foundingDate: SITE.foundingDate,
         email: SITE.email,
         address: {

@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     url: "/tools",
     siteName: SITE.name,
     type: "website",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Tools and products by Huber Software" }],
+    images: [{ url: SITE.socialImage, width: 1200, height: 630, alt: "Tools and products by Huber Software" }],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og.png"] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [SITE.socialImage] },
 };
 
 const PRODUCTS = [
@@ -136,8 +136,8 @@ export default function ToolsPage() {
         <Kicker>Our products</Kicker>
         <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
           {PRODUCTS.map((p) => (
-            <Blueprint key={p.title} id={p.slug} className="flex scroll-mt-24 flex-col bg-ground">
-              <div className="relative aspect-[16/10] border-b border-divider">
+            <Blueprint key={p.title} id={p.slug} className="motion-card flex scroll-mt-24 flex-col bg-ground">
+              <div className="image-frame relative aspect-[16/10] border-b border-divider">
                 <Image
                   src={p.image}
                   alt={p.alt}

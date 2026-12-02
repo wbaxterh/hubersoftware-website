@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -10,11 +11,11 @@ import {
 } from "@/components/brand/datum";
 import { STATS } from "@/lib/stats";
 import { SITE } from "@/lib/site";
+import { Reveal } from "@/components/brand/reveal";
 
 export const metadata: Metadata = {
-  title: `${SITE.name} | Enterprise Grade Software for Teams That Are Not Enterprises Yet`,
-  description:
-    "A three person product team. Wes builds the software, Kat builds the brand, Tripp builds the pipeline. Product engineering, AI engineering, and white label development from Long Beach, California.",
+  title: { absolute: `${SITE.name} | ${SITE.tagline}` },
+  description: SITE.description,
   alternates: { canonical: "/" },
 };
 
@@ -110,27 +111,33 @@ export default function Home() {
     <div className="flex flex-col">
       {/* Hero */}
       <section className="mx-auto w-full max-w-6xl px-5 pb-20 pt-16 md:px-10 md:pb-[88px] md:pt-[108px]">
-        <div className="grid items-end gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-[72px]">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-[72px]">
           <div className="flex flex-col gap-7">
-            <Kicker className="tracking-label">
+            <Kicker className="hero-enter hero-eyebrow tracking-label">
               Product engineering &nbsp;/&nbsp; {SITE.locationLine}
             </Kicker>
-            <h1 className="font-heading text-5xl font-semibold leading-[1.02] md:text-6xl lg:text-[74px]">
-              Enterprise grade software for teams that are not enterprises yet.
+            <h1 className="hero-title font-heading text-5xl font-semibold leading-[1.02] md:text-6xl lg:text-[82px]">
+              {SITE.taglineLines.map((line, i) => (
+                <Fragment key={line}>
+                  {i > 0 && " "}
+                  <span className="hero-line"><span>{line}</span></span>
+                </Fragment>
+              ))}
             </h1>
-            <p className="max-w-lg text-lg leading-[1.7] text-neutral-700">
+            <div className="hero-rule" aria-hidden="true" />
+            <p className="hero-enter hero-lede max-w-lg text-lg leading-[1.7] text-neutral-700">
               We are a family of three who cover a whole product between us.
               Wes builds it, Kat gives it a brand and an audience, Tripp opens
               the doors. You get a working platform in production, not a
               prototype and an invoice.
             </p>
-            <div className="flex flex-wrap items-center gap-5">
+            <div className="hero-enter hero-actions flex flex-wrap items-center gap-5">
               <PrimaryCta href="/contact">Book a call with Wes</PrimaryCta>
               <SecondaryCta href="/services">See what we do</SecondaryCta>
             </div>
           </div>
 
-          <Blueprint className="flex flex-col divide-y divide-divider bg-divider">
+          <Blueprint className="hero-enter hero-panel flex flex-col divide-y divide-divider bg-divider">
             {STATS.map((s) => (
               <Link
                 key={s.label}
@@ -176,10 +183,10 @@ export default function Home() {
           title="Three things we built and still maintain."
         />
         <div className="mt-12 grid gap-7 md:grid-cols-3">
-          {WORK.map((w) => (
-            <Link key={w.title} href={w.href} className="group flex flex-col gap-4">
+          {WORK.map((w, i) => (
+            <Link key={w.title} href={w.href} data-reveal="" data-reveal-delay={i * 75} className="work-card group flex flex-col gap-4">
               {w.image ? (
-                <Blueprint className="relative aspect-[4/3]">
+                <Blueprint className="image-frame relative aspect-[4/3]">
                   <Image
                     src={w.image}
                     alt={w.alt ?? w.title}
@@ -214,18 +221,18 @@ export default function Home() {
       {/* Team */}
       <section className="bg-steel-900 text-ground">
         <div className="mx-auto max-w-6xl px-5 py-20 md:px-10 md:py-24">
-          <div className="grid gap-4 md:grid-cols-[200px_1fr] md:items-end md:gap-12">
+          <Reveal className="grid gap-4 md:grid-cols-[200px_1fr] md:items-end md:gap-12">
             <div className="font-heading text-[11px] font-semibold uppercase tracking-kicker text-steel-400">
               The team
             </div>
             <h2 className="max-w-xl font-heading text-3xl font-semibold leading-tight md:text-[40px]">
               You will know all three of us by name.
             </h2>
-          </div>
+          </Reveal>
           <div className="mt-14 grid gap-9 sm:grid-cols-2 lg:grid-cols-3">
-            {TEAM.map((m) => (
-              <div key={m.name} className="flex flex-col gap-4">
-                <Blueprint light className="relative aspect-square border-ground/20">
+            {TEAM.map((m, i) => (
+              <Reveal key={m.name} delay={i * 75} className="flex flex-col gap-4">
+                <Blueprint light className="image-frame relative aspect-square border-ground/20">
                   <div className="duotone absolute inset-0">
                     <Image
                       src={m.image}
@@ -245,7 +252,7 @@ export default function Home() {
                     {m.body}
                   </p>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -286,7 +293,7 @@ export default function Home() {
 
       {/* CTA band */}
       <section className="border-t border-divider bg-surface">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-10 px-5 py-16 md:px-10 md:py-[88px]">
+        <Reveal className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-10 px-5 py-16 md:px-10 md:py-[88px]">
           <div className="flex max-w-xl flex-col gap-3.5">
             <h2 className="font-heading text-3xl font-semibold leading-tight md:text-[40px]">
               Tell us what you are trying to ship.
@@ -300,7 +307,7 @@ export default function Home() {
           <PrimaryCta href="/contact" className="px-9 py-[18px] text-base">
             Book a call
           </PrimaryCta>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

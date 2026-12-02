@@ -1,20 +1,9 @@
 import Link from "next/link";
 import { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { Reveal } from "@/components/brand/reveal";
 
-/* Four registration marks for a .blueprint wrapper. */
-export function Corners() {
-  return (
-    <>
-      <i className="corner tl" />
-      <i className="corner tr" />
-      <i className="corner bl" />
-      <i className="corner br" />
-    </>
-  );
-}
-
-/* Wireframe-framed object per the brand guidelines Framing section. */
+/* A simple hairline frame, without decorative registration marks. */
 export function Blueprint({
   children,
   className,
@@ -27,10 +16,9 @@ export function Blueprint({
   light?: boolean;
 }) {
   return (
-    <div id={id} className={cn("blueprint", light && "blueprint-light", className)}>
+    <Reveal id={id} className={cn("blueprint", light && "blueprint-light", className)}>
       {children}
-      <Corners />
-    </div>
+    </Reveal>
   );
 }
 
@@ -67,7 +55,7 @@ export function SectionHeader({
   dark?: boolean;
 }) {
   return (
-    <div
+    <Reveal
       className={cn(
         "grid gap-4 md:grid-cols-[200px_1fr] md:items-end md:gap-12",
         className
@@ -77,11 +65,11 @@ export function SectionHeader({
       <h2 className="max-w-2xl font-heading text-3xl font-semibold leading-tight md:text-[40px]">
         {title}
       </h2>
-    </div>
+    </Reveal>
   );
 }
 
-/* Primary CTA: the one solid object in the system, blueprint-framed. */
+/* Primary CTA: the one solid object in the system. */
 export function PrimaryCta({
   href,
   children,
@@ -95,12 +83,12 @@ export function PrimaryCta({
     <Link
       href={href}
       className={cn(
-        "blueprint inline-flex items-center justify-center gap-2 bg-steel px-7 py-4 font-heading text-[15px] font-semibold text-ground transition-colors hover:bg-steel-600 active:bg-steel-700",
+        "button-motion inline-flex items-center justify-center gap-3 bg-steel px-7 py-4 font-heading text-[15px] font-semibold text-ground hover:bg-steel-600 active:bg-steel-700",
         className
       )}
     >
       {children}
-      <Corners />
+      <span className="cta-arrow" aria-hidden="true">↗</span>
     </Link>
   );
 }
@@ -118,7 +106,7 @@ export function SecondaryCta({
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center justify-center border border-divider px-6 py-4 font-heading text-[15px] font-semibold text-ink transition-colors hover:bg-ink/5 active:bg-ink/10",
+        "button-motion inline-flex items-center justify-center border border-divider px-6 py-4 font-heading text-[15px] font-semibold text-ink hover:bg-ink/5 active:bg-ink/10",
         className
       )}
     >

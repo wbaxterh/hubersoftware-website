@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Corners } from "@/components/brand/datum";
 import { SITE } from "@/lib/site";
 
 const NEEDS = [
@@ -180,10 +179,9 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="blueprint mt-2 inline-flex items-center gap-2 self-start bg-steel px-8 py-4 font-heading text-[15px] font-semibold text-ground transition-colors hover:bg-steel-600 disabled:opacity-60"
+        className="button-motion mt-2 inline-flex items-center gap-2 self-start bg-steel px-8 py-4 font-heading text-[15px] font-semibold text-ground hover:bg-steel-600 disabled:opacity-60"
       >
         {status === "sending" ? "Sending…" : "Send and book a call"}
-        <Corners />
       </button>
     </form>
   );

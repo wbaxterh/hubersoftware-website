@@ -26,6 +26,9 @@ export function Footer() {
             <Link href="/" aria-label="Huber Software home">
               <HuberLogo size={28} variant="inverse" />
             </Link>
+            <p className="max-w-xs font-heading text-xl leading-snug text-ground">
+              {SITE.tagline}
+            </p>
             <p className="max-w-xs text-[14.5px] leading-relaxed text-neutral-400">
               A family of three covering engineering, brand and sales. Ten
               years of production software behind it.

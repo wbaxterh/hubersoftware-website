@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { JsonLd, orgGraph } from "@/components/seo/json-ld";
 import { SITE } from "@/lib/site";
+import { SiteMotion } from "@/components/brand/site-motion";
 
 const barlow = Barlow({
   subsets: ["latin"],
@@ -23,7 +24,7 @@ const barlowCondensed = Barlow_Condensed({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} | Product Engineering, AI, and White Label Development`,
+    default: `${SITE.name} | ${SITE.tagline}`,
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og.png",
+        url: SITE.socialImage,
         width: 1200,
         height: 630,
         alt: `${SITE.name}: ${SITE.tagline}`,
@@ -61,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SITE.name} | ${SITE.tagline}`,
     description: SITE.description,
-    images: ["/og.png"],
+    images: [SITE.socialImage],
   },
   robots: {
     index: true,
@@ -81,10 +82,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${barlow.variable} ${barlowCondensed.variable}`}>
       <body className="font-body">
+        <a href="#main-content" className="skip-link">Skip to content</a>
         <JsonLd data={orgGraph()} />
         <Header />
-        <main className="min-h-screen">{children}</main>
+        <main id="main-content" className="min-h-screen">{children}</main>
         <Footer />
+        <SiteMotion />
       </body>
     </html>
   );
