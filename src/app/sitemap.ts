@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 const LAST_MODIFIED = new Date("2026-07-26");
 
 const ROUTES: Array<{ path: string; priority: number; modified?: string }> = [
-  { path: "/", priority: 1, modified: "2026-12-02" },
+  { path: "/", priority: 1, modified: "2026-12-29" },
   { path: "/services", priority: 0.9, modified: "2026-12-02" },
   { path: "/work", priority: 0.9, modified: "2026-12-02" },
   { path: "/work/bluegrass-damage-appraisal", priority: 0.8, modified: "2026-12-02" },

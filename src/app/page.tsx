@@ -10,6 +10,9 @@ import {
   SectionHeader,
 } from "@/components/brand/datum";
 import { ArrowUpRight } from "lucide-react";
+import { HuberMark } from "@/components/brand/logo";
+import { ClientReviews } from "@/components/brand/client-reviews";
+import { UPWORK_PROFILE_URL } from "@/lib/stats";
 import { SITE } from "@/lib/site";
 import { Reveal } from "@/components/brand/reveal";
 import { AI_SUPPORT, HELIO, TRICKBOOK } from "@/lib/products";
@@ -67,25 +70,32 @@ const WORK: Array<{
   },
 ];
 
+const FOUNDER = TEAM[0];
+
+const BLUEGRASS_REVIEW = {
+  quote: "He was responsive to feedback and willing to put in long hours when production issues came up.",
+  name: "Cody Underwood",
+  org: "Bluegrass Damage Appraisal",
+  href: "/work/bluegrass-damage-appraisal",
+};
+const WEBSITE_REVIEW = {
+  quote: "Wes has fantastic web development skills and web development knowledge. I am happy with his work on both my websites.",
+  name: "Verified client",
+  org: "Two website builds",
+};
+
 const REVIEWS = [
   {
-    quote:
-      "Wes built out a substantial full-stack platform over a six-month engagement, including backend API, three user portals, AWS infrastructure, and CI/CD pipelines. He was responsive to feedback and willing to put in long hours when production issues came up.",
-    name: "Cody Underwood",
-    org: "Bluegrass Damage Appraisal",
+    ...BLUEGRASS_REVIEW,
+    quote: `Wes built out a substantial full-stack platform over a six-month engagement, including backend API, three user portals, AWS infrastructure, and CI/CD pipelines. ${BLUEGRASS_REVIEW.quote}`,
   },
-  {
-    quote:
-      "Wes is a highly engaged and sharp developer who proactively analyzes systems and naturally looks for optimizations.",
-    name: "Armando Farr",
-    org: "TechInnovators",
-  },
-  {
-    quote:
-      "Wes has fantastic web development skills and web development knowledge. I am happy with his work on both my websites.",
-    name: "Verified client",
-    org: "Two website builds",
-  },
+  { ...WEBSITE_REVIEW, href: undefined },
+];
+
+const HERO_REVIEWS = [
+  { ...AI_SUPPORT.review, href: AI_SUPPORT.href },
+  BLUEGRASS_REVIEW,
+  { ...WEBSITE_REVIEW, href: UPWORK_PROFILE_URL },
 ];
 
 export default function Home() {
@@ -117,22 +127,26 @@ export default function Home() {
             </div>
           </div>
 
-          <Link href="/work/bluegrass-damage-appraisal" className="hero-enter hero-panel group block overflow-hidden bg-steel-900 text-ground">
-            <div className="p-6 md:p-8">
-              <Kicker className="text-steel-400">Case study / Bluegrass Damage Appraisal</Kicker>
-              <h2 className="mt-3 font-heading text-3xl font-semibold leading-tight md:text-4xl">
-                One claims platform. Three portals. Live in six months.
+          <aside aria-labelledby="founder-title" className="hero-enter hero-panel bg-steel-900 text-ground md:max-lg:grid md:max-lg:grid-cols-2">
+            <div className="relative isolate flex flex-col justify-center overflow-hidden p-6 lg:p-8">
+              <div className="pointer-events-none absolute -right-12 -top-10 -z-10 opacity-[0.07]">
+                <HuberMark size={310} variant="inverse" decorative />
+              </div>
+              <h2 id="founder-title" className="text-balance font-heading text-3xl font-semibold leading-[1.05] sm:text-4xl lg:text-[42px]">
+                The founder conducts your code.
               </h2>
+              <div className="mt-6 flex items-center gap-4 sm:gap-5">
+                <Image src={FOUNDER.image} alt="" width={96} height={96} priority
+                  className="size-20 shrink-0 rounded-full object-cover lg:size-24" />
+                <div>
+                  <p className="font-heading text-2xl font-semibold">{FOUNDER.name}</p>
+                  <p className="text-sm text-steel-300 sm:text-base">Founder &amp; lead engineer</p>
+                  <p className="mt-1 text-sm sm:text-base">10+ years building software</p>
+                </div>
+              </div>
             </div>
-            <div className="image-frame relative mx-6 aspect-[16/9] overflow-hidden md:mx-8">
-              <Image priority fill sizes="(min-width: 1024px) 450px, 90vw"
-                src="/work/bluegrass-claims.webp" alt="Bluegrass claims dashboard showing assignments and review status"
-                className="object-cover object-top" />
-            </div>
-            <span className="flex items-center justify-between px-6 py-5 text-sm font-medium group-hover:underline md:px-8">
-              Read the case study <ArrowUpRight size={18} aria-hidden />
-            </span>
-          </Link>
+            <ClientReviews reviews={HERO_REVIEWS} />
+          </aside>
         </div>
       </section>
 
@@ -190,7 +204,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-5 py-20 md:px-10 md:py-24">
           <Reveal className="grid gap-4 md:grid-cols-[200px_1fr] md:items-end md:gap-12">
             <div className="font-heading text-[11px] font-semibold uppercase tracking-kicker text-steel-400">
-              The team / 10+ years shipping software
+              The team
             </div>
             <h2 className="max-w-xl font-heading text-3xl font-semibold leading-tight md:text-[40px]">
               You will know all three of us by name.
@@ -228,7 +242,7 @@ export default function Home() {
       {/* Reviews */}
       <section className="mx-auto w-full max-w-6xl px-5 py-20 md:px-10 md:py-24">
         <SectionHeader kicker="In their words" title="What clients said." />
-        <Blueprint className="mt-12 grid gap-px bg-divider md:grid-cols-3">
+        <Blueprint className="mt-12 grid gap-px bg-divider md:grid-cols-[3fr_2fr]">
           {REVIEWS.map((r) => (
             <div
               key={r.name}
@@ -239,7 +253,13 @@ export default function Home() {
               </p>
               <div>
                 <div className="text-sm font-medium">{r.name}</div>
-                <div className="mt-1 text-[13px] text-neutral-600">{r.org}</div>
+                {r.href ? (
+                  <Link href={r.href} className="mt-1 inline-flex items-center gap-1 text-sm text-steel-700 underline underline-offset-4">
+                    {r.org} <ArrowUpRight size={14} aria-hidden />
+                  </Link>
+                ) : (
+                  <div className="mt-1 text-[13px] text-neutral-600">{r.org}</div>
+                )}
               </div>
             </div>
           ))}
@@ -247,7 +267,7 @@ export default function Home() {
         <p className="mt-5 text-[13.5px] text-neutral-600">
           Excerpts from client reviews on{" "}
           <a
-            href="https://www.upwork.com/freelancers/~01387050d017e0878f"
+            href={UPWORK_PROFILE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="text-steel-700 underline underline-offset-4"

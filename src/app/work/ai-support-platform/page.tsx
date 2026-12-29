@@ -132,13 +132,12 @@ export default function AiPlatformCaseStudy() {
       <Blueprint className="flex flex-col gap-6 bg-neutral-100 p-8 md:p-10">
         <Kicker>The client review, verbatim</Kicker>
         <blockquote className="font-heading text-2xl font-semibold leading-normal">
-          &ldquo;Wes is a highly engaged and sharp developer who proactively
-          analyzes systems and naturally looks for optimizations.&rdquo;
+          &ldquo;{AI_SUPPORT.review.quote}&rdquo;
         </blockquote>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="text-sm font-medium">Armando Farr</div>
-            <div className="mt-1 text-[13px] text-neutral-600">TechInnovators</div>
+            <div className="text-sm font-medium">{AI_SUPPORT.review.name}</div>
+            <div className="mt-1 text-[13px] text-neutral-600">{AI_SUPPORT.review.org}</div>
           </div>
           <a
             href={UPWORK_PROFILE_URL}

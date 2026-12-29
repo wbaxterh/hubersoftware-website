@@ -33,6 +33,33 @@ for (const width of [1440, 768, 390]) {
   });
 }
 
+test("client reviews loop with matching links, stable height and a pause control", async ({ page }) => {
+  await page.clock.install();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const panel = page.getByRole("region", { name: "Client reviews" });
+  await expect(panel.getByRole("button", { name: "Pause reviews" })).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const height = await panel.evaluate((el) => el.offsetHeight);
+  const review = panel.getByRole("figure");
+  await expect(review).toContainText("Armando Farr");
+  for (const [name, destination] of [
+    ["Cody Underwood", "/work/bluegrass-damage-appraisal"],
+    ["Verified client", "www.upwork.com"],
+    ["Armando Farr", "/work/ai-support-platform"],
+  ]) {
+    await page.clock.fastForward(8000);
+    await expect(review).toContainText(name);
+    expect(await review.getByRole("link").getAttribute("href")).toContain(destination);
+    expect(await panel.evaluate((el) => el.offsetHeight)).toBe(height);
+  }
+  await panel.getByRole("button", { name: "Pause reviews" }).click();
+  await page.clock.fastForward(9000);
+  await expect(review).toContainText("Armando Farr");
+  await panel.getByRole("button", { name: "Show review by Cody Underwood" }).click();
+  await expect(review).toContainText("Cody Underwood");
+});
+
 test("headline entrance and scroll reveals run once, with finite animations", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.addInitScript(() => {
@@ -62,6 +89,7 @@ test("headline entrance and scroll reveals run once, with finite animations", as
 test("reduced-motion visitors see all content without entrance or scroll animations", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  await expect(page.getByRole("button", { name: "Play reviews" })).toBeVisible();
   await expect(page.locator(".reveal-pending")).toHaveCount(0);
   expect(await page.locator(".hero-line > span").first().evaluate((element) => getComputedStyle(element).animationName)).toBe("none");
   await page.locator(".work-card").first().scrollIntoViewIfNeeded();

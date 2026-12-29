@@ -63,6 +63,11 @@ export const TRICKBOOK = {
 export const AI_SUPPORT = {
   name: "AI Support Platform",
   href: "/work/ai-support-platform",
+  review: {
+    quote: "Wes is a highly engaged and sharp developer who proactively analyzes systems and naturally looks for optimizations.",
+    name: "Armando Farr",
+    org: "TechInnovators",
+  },
   card: "/work/ai-support.svg",
   previewAlt: "Voice and chat support illustration showing account verification before activation key delivery",
   note: "Illustrated workflow · Sample conversation",
