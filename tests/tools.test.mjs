@@ -2,6 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
+function catalogImages(html) {
+  return [...html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map(([, src]) => {
+    const url = new URL(src, 'https://hubersoftware.com');
+    return url.searchParams.get('url') || url.pathname;
+  });
+}
+
 test('built tools catalog includes Backscroll with accurate beta/free/Pro disclosures and crawlable links', async () => {
   const html = await readFile('.next/server/app/tools.html', 'utf8');
   assert.ok(html.includes('id="backscroll"'));
@@ -9,7 +16,8 @@ test('built tools catalog includes Backscroll with accurate beta/free/Pro disclo
   for (const href of ['https://backscroll.hubersoftware.com/', 'https://backscroll.hubersoftware.com/install.html']) assert.ok(html.includes(`href="${href}"`));
   for (const copy of ['Public beta', '1,000 messages per export', 'Paid Pro', 'not a Chrome Web Store listing', 'Discord account at risk', 'Analyst skill']) assert.ok(html.includes(copy), copy);
   assert.ok(!html.includes('github.com/wbaxterh/backscroll'), 'Do not expose a private repository as a download or open-source tool.');
-  const image = await readFile('public/work/backscroll.webp');
+  assert.ok(catalogImages(html).includes('/work/backscroll-pigeon.webp'));
+  const image = await readFile('public/work/backscroll-pigeon.webp');
   assert.equal(image.subarray(0, 4).toString(), 'RIFF'); assert.equal(image.subarray(8, 12).toString(), 'WEBP');
 });
 
@@ -21,11 +29,8 @@ test('ClipTube links to the local trimmer and Windows setup, and public projects
   }
   assert.ok(html.includes('One free export per UTC day'));
   assert.ok(!html.includes('github.com/wbaxterh/youtube-clip-exporter'));
-  const images = [...html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map(([, src]) => {
-    const url = new URL(src, 'https://hubersoftware.com');
-    return url.searchParams.get('url') || url.pathname;
-  });
-  for (const slug of ['tide', 'pokedocs', 'teams2kb', 'kith', 'compact-lint', 'vouched', 'basilisk']) {
+  const images = catalogImages(html);
+  for (const slug of ['tide', 'navi-notetaker', 'pokedocs', 'teams2kb', 'kith', 'compact-lint', 'vouched', 'basilisk']) {
     const url = `https://github.com/wbaxterh/${slug}`;
     assert.ok(html.includes(`href="${url}"`) && discovery.includes(url), slug);
     const logo = images.find((path) => path === `/tools/${slug}.svg` || path === `/tools/${slug}.png`);
@@ -48,7 +53,11 @@ test('tools metadata and collection schema identify this page and the real publi
   const navi = collection.mainEntity.itemListElement.find(({item}) => item.name === 'Navi Notetaker');
   assert.equal(navi.item.url, 'https://hubersoftware.com/tools/navi-notetaker');
   const preview = await readFile('.next/server/app/tools/navi-notetaker.html', 'utf8');
-  assert.ok(preview.includes('PRIVATE PREVIEW') && preview.includes('selected transcript'));
+  assert.ok(preview.includes('selected transcript'));
+  assert.ok(preview.includes('href="https://github.com/wbaxterh/navi-notetaker"'));
+  assert.ok(preview.includes('href="https://wbaxterh.github.io/navi-notetaker/start"'));
+  const discovery = await readFile('.next/server/app/llms.txt.body', 'utf8');
+  for (const page of [html, preview, discovery]) assert.doesNotMatch(page, /private preview|private testing|topic=navi/i);
   assert.equal(collection.mainEntity.itemListElement[0].item.url, 'https://backscroll.hubersoftware.com/');
   for (const block of blocks) assert.ok(!/"(?:aggregateRating|review)"\s*:/.test(JSON.stringify(block)));
 });

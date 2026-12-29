@@ -163,8 +163,9 @@ export default function NDASignPage() {
             <p className="text-neutral-700 max-w-2xl mx-auto">
               Review the mutual NDA between you and Huber Software. It covers
               confidential information shared in either direction. Read the
-              agreement, then sign below if you agree to its terms.
+              agreement, sign if you agree and save your signed PDF.
             </p>
+            <a className="mt-3 inline-block text-sm text-steel-700 underline underline-offset-4" href="/privacy">How we handle signed agreements</a>
           </div>
         </div>
       </section>
@@ -174,7 +175,7 @@ export default function NDASignPage() {
           <div className="grid lg:grid-cols-3 gap-8">
             {/* Agreement text */}
             <div className="lg:col-span-2">
-              <div className="bg-neutral-100 border border-divider p-8 max-h-[70vh] overflow-y-auto">
+              <div className="bg-neutral-100 border border-divider p-5 sm:p-8 lg:max-h-[70vh] lg:overflow-y-auto">
                 <div className="text-center mb-6 border-b border-divider pb-4">
                   <h3 className="font-heading text-xl font-semibold uppercase tracking-wide">
                     Mutual Non-Disclosure Agreement

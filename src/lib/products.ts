@@ -4,6 +4,7 @@ export const HELIO = {
   name: "Helio",
   logo: "/work/helio-mark.webp",
   url: "https://helioiot.com",
+  trialUrl: "https://helioiot.com/#contact",
   card: "/work/helio-card.webp",
   preview: "/work/helio-preview.webp",
   previewAlt: "HLink edge box beside HView’s mill status timeline, spindle speed and load charts",
@@ -39,8 +40,13 @@ export const HELIO = {
 export const NAVI = {
   name: "Navi Notetaker",
   path: "/tools/navi-notetaker",
-  image: "/work/navi.svg",
-  summary: "A Windows meeting notebook that transcribes audio on your PC. Find a decision by timestamp, track follow-ups and export meeting notes as Markdown.",
+  github: "https://github.com/wbaxterh/navi-notetaker",
+  docs: "https://wbaxterh.github.io/navi-notetaker/",
+  setup: "https://wbaxterh.github.io/navi-notetaker/start",
+  image: "/tools/navi-notetaker.png",
+  print: "/tools/navi-print.webp",
+  desktop: "/work/navi-desktop.webp",
+  summary: "Record a meeting or import a transcript on Windows. Jump to the moment someone made a decision, turn it into a to-do and export a Markdown recap.",
 } as const;
 
 // Public snapshot: https://api.thetrickbook.com/api/stats, Dec 29, 2026.
@@ -49,6 +55,8 @@ export const TRICKBOOK = {
   name: "TrickBook",
   logo: "/work/tb-icon.webp",
   url: "https://thetrickbook.com",
+  appStore: "https://apps.apple.com/us/app/the-trick-book/id6446022788",
+  googlePlay: "https://play.google.com/store/apps/details?id=com.thetrickbook.trickbook",
   previewAlt: "TrickBook’s website alongside a snowboard clip in the mobile app’s feed",
   card: "/work/tb-card.webp",
   mappedSpots,
@@ -58,6 +66,17 @@ export const TRICKBOOK = {
   entries: "389",
   summary:
     `An action-sports app with ${mappedSpots} mapped spots and Kaori, an AI snowboard coach. Riders build trick lists and track what they land. Available on the App Store and Google Play.`,
+} as const;
+
+export const BLUEGRASS = {
+  href: "/work/bluegrass-damage-appraisal",
+  card: "/work/bluegrass-claims.webp",
+  previewAlt: "Bluegrass claims dashboard with inspection assignments and review status",
+  review: {
+    name: "Cody Underwood",
+    org: "Bluegrass Damage Appraisal",
+    quote: "Wes built out a substantial full-stack platform over a six-month engagement, including backend API, three user portals, AWS infrastructure, and CI/CD pipelines. He was responsive to feedback and willing to put in long hours when production issues came up. Communication was generally clear throughout the project.",
+  },
 } as const;
 
 export const AI_SUPPORT = {

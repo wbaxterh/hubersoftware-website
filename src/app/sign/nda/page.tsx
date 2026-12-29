@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, Suspense } from "react";
+import { MissingInvite } from "@/components/nda/missing-invite";
 import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,11 +34,7 @@ function GatedNdaContent() {
   const [downloadUrl, setDownloadUrl] = useState("");
   const [emailedToSigner, setEmailedToSigner] = useState(false);
 
-  useEffect(() => {
-    if (!inviteId) {
-      setPasswordError("This link is missing its invite ID. Use the full link you were sent.");
-    }
-  }, [inviteId]);
+  if (!inviteId) return <MissingInvite title="Private NDA invite" />;
 
   const handlePasswordSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -168,7 +165,8 @@ function GatedNdaContent() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Access code"
-              disabled={!inviteId || isVerifying}
+              aria-label="Access code"
+              disabled={isVerifying}
             />
             {passwordError && (
               <div className="flex items-start gap-2 text-sm text-red-700">
@@ -184,7 +182,7 @@ function GatedNdaContent() {
             <Button
               type="submit"
               className="w-full"
-              disabled={!inviteId || isVerifying || !password.trim()}
+              disabled={isVerifying || !password.trim()}
             >
               {isVerifying ? "Verifying..." : "Continue"}
             </Button>
@@ -213,7 +211,7 @@ function GatedNdaContent() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2">
-              <div className="bg-neutral-100 border border-divider p-8 max-h-[70vh] overflow-y-auto">
+              <div className="bg-neutral-100 border border-divider p-5 sm:p-8 lg:max-h-[70vh] lg:overflow-y-auto">
                 <div className="text-center mb-6 border-b border-divider pb-4">
                   <h3 className="font-heading text-xl font-semibold uppercase tracking-wide">
                     Mutual Non-Disclosure Agreement

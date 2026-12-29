@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, Suspense } from "react";
+import { MissingInvite } from "@/components/nda/missing-invite";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 
@@ -49,11 +50,7 @@ function HelioNDAContent() {
   const [signatureId, setSignatureId] = useState("");
 
   // Check if we have an invite ID
-  useEffect(() => {
-    if (!inviteId) {
-      setPasswordError("This link is missing its invite ID. Use the full link you were sent.");
-    }
-  }, [inviteId]);
+  if (!inviteId) return <MissingInvite title="Helio NDA" />;
 
   const handlePasswordSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -143,11 +140,6 @@ function HelioNDAContent() {
               </p>
             </div>
 
-            {!inviteId ? (
-              <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-center">
-                <p className="text-red-700">{passwordError}</p>
-              </div>
-            ) : (
               <form onSubmit={handlePasswordSubmit}>
                 <div className="mb-6">
                   <label
@@ -192,7 +184,6 @@ function HelioNDAContent() {
                   {isVerifying ? "Verifying..." : "Continue"}
                 </button>
               </form>
-            )}
           </div>
         </div>
       </div>

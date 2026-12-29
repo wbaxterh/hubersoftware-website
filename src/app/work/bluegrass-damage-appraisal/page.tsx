@@ -1,169 +1,72 @@
 import { Metadata } from "next";
-import Image from "next/image";
-import { Blueprint, Kicker, PrimaryCta, Tag } from "@/components/brand/datum";
+import { ArrowRight, ClipboardCheck, FileSearch, MonitorCheck } from "lucide-react";
+import { ClaimsPreview, ClientQuote } from "@/components/brand/client-proof";
+import { Kicker, PrimaryCta, Tag } from "@/components/brand/datum";
 import { JsonLd, breadcrumbs } from "@/components/seo/json-ld";
-import { UPWORK_PROFILE_URL } from "@/lib/stats";
+import { BLUEGRASS } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Bluegrass Damage Appraisal Case Study | Claims Platform on AWS",
-  description:
-    "A claims platform delivered over six months, with one backend API, portals for appraisers, adjusters and clients, and AWS infrastructure with automated deployments.",
-  alternates: { canonical: "/work/bluegrass-damage-appraisal" },
+  description: "A claims platform delivered over six months, with one backend API, portals for appraisers, adjusters and clients, and AWS infrastructure with automated deployments.",
+  alternates: { canonical: BLUEGRASS.href },
 };
 
-const FACTS = [
-  ["ENGAGEMENT", "Six months, fixed price"],
-  ["SHAPE", "One API, three portals"],
-  ["INFRASTRUCTURE", "AWS with CI/CD pipelines"],
-  ["REVIEW", "Client review on Upwork"],
+const STEPS = [
+  { role: "Appraiser", icon: ClipboardCheck, title: "Submit the inspection", body: "The appraiser schedules a vehicle inspection and records the damage on the claim." },
+  { role: "Adjuster", icon: FileSearch, title: "Review the findings", body: "The adjuster opens the inspection from a review queue and records a decision." },
+  { role: "Client", icon: MonitorCheck, title: "Check the status", body: "The client sees the updated status in their own portal without calling for an update." },
 ];
-
-const STACK = ["NEXT.JS", "NODE", "AWS", "CI/CD", "WEWEB", "XANO"];
 
 export default function BluegrassCaseStudy() {
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-16 px-5 py-20 md:px-10 md:py-24">
-      <JsonLd
-        data={breadcrumbs([
-          { name: "Work", path: "/work" },
-          { name: "Bluegrass Damage Appraisal", path: "/work/bluegrass-damage-appraisal" },
-        ])}
-      />
-      {/* Header */}
-      <div className="flex flex-col gap-6">
-        <Kicker className="tracking-label">Case study / Client platform</Kicker>
-        <h1 className="font-heading text-5xl font-semibold leading-[1.05] md:text-6xl">
-          A claims platform with three portals, live in six months.
-        </h1>
-        <p className="max-w-2xl text-lg leading-[1.7] text-neutral-700">
-          Bluegrass Damage Appraisal runs vehicle damage claims across
-          appraisers, adjusters and end clients. The project brought those
-          workflows into one system, with a separate portal for each role.
-        </p>
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-14 px-5 py-10 md:gap-16 md:px-10 md:py-16">
+      <JsonLd data={breadcrumbs([{ name: "Work", path: "/work" }, { name: BLUEGRASS.review.org, path: BLUEGRASS.href }])} />
+      <div className="grid items-center gap-8 lg:grid-cols-[4fr_5fr]">
+        <div className="flex flex-col items-start gap-5">
+          <Kicker className="text-steel-700">{BLUEGRASS.review.org}</Kicker>
+          <h1 className="text-balance font-heading text-5xl font-semibold leading-[1.05] md:text-6xl">
+            A claims platform with three portals, <span className="text-steel-700">live in six months.</span>
+          </h1>
+          <p className="text-lg leading-relaxed text-neutral-700">
+            Bluegrass needed appraisers, adjusters and clients to work from the same claim. We built a different view for each role, all backed by one API.
+          </p>
+          <PrimaryCta href="/contact?topic=product" className="bg-steel-700 hover:bg-steel-900">Discuss a similar project</PrimaryCta>
+        </div>
+        <a href={BLUEGRASS.card} target="_blank" rel="noopener noreferrer" className="group">
+          <ClaimsPreview />
+          <span className="mt-2 block text-right text-sm text-steel-700 underline underline-offset-4">Open full-size dashboard ↗</span>
+        </a>
       </div>
-
-      <Blueprint className="relative aspect-[16/10]">
-        <Image
-          src="/work/bluegrass-claims.webp"
-          alt="Bluegrass Damage Appraisal admin portal: the claims management table"
-          fill
-          sizes="(max-width: 896px) 100vw, 896px"
-          className="object-cover object-top"
-          priority
-        />
-      </Blueprint>
-
-      {/* Facts strip */}
-      <Blueprint className="grid gap-px bg-divider sm:grid-cols-2 lg:grid-cols-4">
-        {FACTS.map(([k, v]) => (
-          <div key={k} className="flex flex-col gap-1.5 bg-ground px-6 py-5">
-            <div className="font-heading text-[10px] font-semibold tracking-kicker text-neutral-600">
-              {k}
-            </div>
-            <div className="text-[14.5px] font-medium">{v}</div>
-          </div>
-        ))}
-      </Blueprint>
-
-      {/* Narrative */}
-      <div className="flex flex-col gap-10 text-[16px] leading-[1.75] text-neutral-700">
-        <div>
-          <h2 className="mb-3 font-heading text-3xl font-semibold text-ink">
-            The problem
-          </h2>
-          <p>
-            Each claim moves between people with different responsibilities.
-            Appraisers need to capture inspections, adjusters need to review
-            them, and clients need status updates. The platform needed to
-            support those handoffs without maintaining separate copies of
-            the same claim.
-          </p>
-        </div>
-        <div>
-          <h2 className="mb-3 font-heading text-3xl font-semibold text-ink">
-            The build
-          </h2>
-          <p className="mb-4">
-            We scoped the architecture first: one backend API as the single
-            source of truth, and three separate portals shaped around how each
-            role works. Appraisers get scheduling and inspection
-            capture. Adjusters get review queues and decisions. Clients get
-            status without phone calls.
-          </p>
-          <p>
-            The work included AWS infrastructure, CI/CD pipelines and a
-            staging environment the client could review during the build.
-            That deployment setup also supported fixes after launch.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {STACK.map((t) => (
-              <Tag key={t}>{t}</Tag>
-            ))}
+      <ClientQuote review={BLUEGRASS.review} />
+      <section>
+        <h2 className="mb-7 font-heading text-4xl font-semibold">Follow one claim through the system.</h2>
+        <ol className="grid gap-px bg-steel-700 md:grid-cols-3">
+          {STEPS.map(({ role, icon: Icon, title, body }, i) => (
+            <li key={role} className="relative bg-steel-900 p-7 text-ground">
+              <Icon size={32} aria-hidden className="text-steel-300" />
+              <Kicker className="mb-2 mt-6 text-steel-300">0{i + 1} / {role}</Kicker>
+              <h3 className="font-heading text-2xl font-semibold">{title}</h3>
+              <p className="mt-3 leading-relaxed">{body}</p>
+              {i < STEPS.length - 1 && (
+                <ArrowRight size={28} aria-hidden className="absolute -bottom-3.5 left-7 z-10 rotate-90 bg-steel-900 text-steel-300 md:-right-3.5 md:left-auto md:top-7 md:rotate-0" />
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="grid gap-5 md:grid-cols-[1fr_2fr]">
+        <h2 className="font-heading text-4xl font-semibold">What we handed over</h2>
+        <div className="space-y-5 leading-relaxed text-neutral-700">
+          <p>We delivered the API, three portals and AWS infrastructure at a fixed price. Bluegrass could review changes in a staging environment before we released them.</p>
+          <p>The handoff included both code repositories, their commit history, automated deployment pipelines and a delivery summary.</p>
+          <div className="flex flex-wrap gap-2">
+            {["NEXT.JS", "NODE", "AWS", "CI/CD", "WEWEB", "XANO"].map((tool) => <Tag key={tool}>{tool}</Tag>)}
           </div>
         </div>
-        <div>
-          <h2 className="mb-3 font-heading text-3xl font-semibold text-ink">
-            The delivery
-          </h2>
-          <p>
-            The six-month engagement delivered the backend, three portals
-            and deployment infrastructure at a fixed price. Handoff included
-            both repositories, their commit history and a delivery summary.
-            The client&apos;s review is below.
-          </p>
-        </div>
-
-        <figure className="flex flex-col gap-3">
-          <Blueprint className="relative aspect-[16/10]">
-            <Image
-              src="/work/bluegrass-live.webp"
-              alt="The production sign in page at app.bluegrass.claims"
-              fill
-              sizes="(max-width: 896px) 100vw, 896px"
-              className="object-cover object-top"
-            />
-          </Blueprint>
-          <figcaption className="text-[13px] text-neutral-600">
-            The production sign in at app.bluegrass.claims.
-          </figcaption>
-        </figure>
-      </div>
-
-      {/* The review, verbatim */}
-      <Blueprint className="flex flex-col gap-6 bg-neutral-100 p-8 md:p-10">
-        <Kicker>The client review, verbatim</Kicker>
-        <blockquote className="font-heading text-2xl font-semibold leading-normal">
-          &ldquo;Wes built out a substantial full-stack platform over a
-          six-month engagement, including backend API, three user portals, AWS
-          infrastructure, and CI/CD pipelines. He was responsive to feedback
-          and willing to put in long hours when production issues came up.
-          Communication was generally clear throughout the project.&rdquo;
-        </blockquote>
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <div className="text-sm font-medium">Cody Underwood</div>
-            <div className="mt-1 text-[13px] text-neutral-600">
-              Bluegrass Damage Appraisal
-            </div>
-          </div>
-          <a
-            href={UPWORK_PROFILE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[13.5px] text-steel-700 underline underline-offset-4 hover:text-steel-800"
-          >
-            Read the review on Upwork
-          </a>
-        </div>
-      </Blueprint>
-
-      {/* CTA */}
-      <div className="flex flex-wrap items-center justify-between gap-8 border-t border-divider pt-10">
-        <p className="max-w-md text-base leading-[1.7] text-neutral-700">
-          Building a platform with several user roles, or untangling one
-          that already exists? Tell us where you need help.
-        </p>
-        <PrimaryCta href="/contact">Book a call</PrimaryCta>
+      </section>
+      <div className="flex flex-wrap items-center justify-between gap-6 border-t border-divider pt-8">
+        <p className="font-heading text-3xl font-semibold">Where does work get stuck between teams?</p>
+        <PrimaryCta href="/contact" className="bg-steel-700 hover:bg-steel-900">Talk to Wes</PrimaryCta>
       </div>
     </div>
   );

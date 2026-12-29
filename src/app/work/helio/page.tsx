@@ -41,6 +41,9 @@ export default function HelioCaseStudy() {
             changed in the minutes before it did. We built Helio so a shift
             lead can trace a fault back to the readings behind it.
           </p>
+          <a href={HELIO.trialUrl} className="button-motion self-start bg-steel-800 px-5 py-3 font-semibold text-white hover:bg-steel-900">
+            Start a {HELIO.trial} ↗
+          </a>
         </div>
         <div>
           <a href={HELIO.preview} target="_blank" rel="noopener noreferrer">

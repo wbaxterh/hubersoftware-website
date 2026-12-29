@@ -5,8 +5,8 @@ import { ArrowDown, ArrowUpRight, FilePenLine, Files, Github } from "lucide-reac
 import { Blueprint, Kicker } from "@/components/brand/datum";
 import { JsonLd } from "@/components/seo/json-ld";
 import { SITE } from "@/lib/site";
-import { HELIO, NAVI, TRICKBOOK } from "@/lib/products";
-import { FEATURED, REPOS } from "@/lib/tools";
+import { HELIO, TRICKBOOK } from "@/lib/products";
+import { FEATURED, HIGHLIGHTS, REPOS } from "@/lib/tools";
 
 const TITLE = "Tools & Open Source: Backscroll, ClipTube and More";
 const DESCRIPTION =
@@ -34,10 +34,6 @@ const UTILITIES = [
     body: "Review and sign a mutual NDA with Huber Software. NDA signing asks for signer details. Download the signed PDF for your records.",
     status: "Free",
   },
-  {
-    slug: "navi-notetaker", title: NAVI.name, href: NAVI.path, icon: null,
-    body: NAVI.summary, status: "Private preview",
-  },
 ];
 
 const PRODUCTS = [
@@ -52,7 +48,11 @@ const PRODUCTS = [
   },
 ];
 
-const CATALOG = [...FEATURED, ...UTILITIES, ...REPOS, ...PRODUCTS];
+const CATALOG = [
+  ...FEATURED,
+  ...HIGHLIGHTS.map((repo) => ({ ...repo, href: repo.overview })),
+  ...REPOS, ...UTILITIES, ...PRODUCTS,
+];
 
 export default function ToolsPage() {
   return (
@@ -85,35 +85,40 @@ export default function ToolsPage() {
           </h1>
         </div>
         <nav aria-label="Tools sections" className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-steel-700">
-          {["Utilities", "Open source", "Products"].map((title) => (
+          {["Open source", "Utilities", "Products"].map((title) => (
             <a key={title} href={`#${title.toLowerCase().replace(" ", "-")}`} className="inline-flex items-center gap-1 pb-1 hover:underline">
               {title} <ArrowDown size={14} aria-hidden />
             </a>
           ))}
+          <a href="https://github.com/wbaxterh" className="inline-flex items-center gap-1.5 pb-1 hover:underline">
+            <Github size={16} aria-hidden /> GitHub ↗
+          </a>
         </nav>
       </div>
 
-      <section aria-label="Featured tools" className="grid gap-7 md:grid-cols-2">
+      <section aria-label="Featured tools" className="grid gap-7">
         {FEATURED.map((p) => (
-          <Blueprint key={p.slug} id={p.slug} className="flex scroll-mt-24 flex-col bg-ground">
-            <a href={p.href} className="image-frame border-b border-divider">
-              <Image src={`/work/${p.slug}.webp`} width={1480} height={925} alt={p.alt}
-                priority sizes="(max-width: 768px) 100vw, 525px" className="h-auto w-full" />
+          <Blueprint key={p.slug} id={p.slug} className="grid scroll-mt-24 bg-ground md:grid-cols-2 lg:grid-cols-[3fr_2fr]">
+            <a href={p.href} className={`flex items-center border-b border-divider md:border-b-0 md:border-r ${
+              p.slug === "backscroll" ? "bg-[#fff6dc]" : "bg-white"
+            }`}>
+              <Image src={p.image} width={p.width} height={p.height} alt={p.alt}
+                priority={p.slug === "backscroll"} quality={92}
+                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 644px" className="h-auto w-full" />
             </a>
-            <div className="flex flex-1 flex-col gap-4 p-5 md:p-7">
+            <div className="flex flex-col justify-center gap-4 p-5 lg:p-7">
               <div className="flex items-center gap-3">
                 <Image src={`/tools/${p.slug}.png`} alt="" width={46} height={46} />
                 <div>
                   <Kicker className="tracking-label">{p.status}</Kicker>
-                  <h2 className="font-heading text-3xl font-semibold">
+                  <h2 className="font-heading text-4xl font-semibold">
                     <a className="hover:text-steel-700" href={p.href}>{p.title}</a>
                   </h2>
                 </div>
               </div>
               <p className="text-[15px] leading-relaxed text-neutral-700">{p.body}</p>
               <p className="text-sm font-medium">{p.pricing}</p>
-              <p className="text-[13px] leading-relaxed text-neutral-700">{p.note}</p>
-              <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-divider pt-5">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
                 {p.actions.map(([label, path], index) => (
                   <a key={path} href={p.href + path} className={index === 0
                     ? "inline-flex items-center gap-2 bg-steel-900 px-4 py-3 text-sm font-medium text-ground hover:bg-steel-700"
@@ -122,19 +127,64 @@ export default function ToolsPage() {
                   </a>
                 ))}
               </div>
+              <p className="border-t border-divider pt-4 text-[13px] leading-relaxed text-neutral-700">{p.note}</p>
             </div>
           </Blueprint>
         ))}
       </section>
 
+      <section id="open-source" className="scroll-mt-24">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <h2 className="font-heading text-4xl font-semibold">Open source</h2>
+          <Kicker className="text-steel-700">{HIGHLIGHTS.length + REPOS.length} public projects</Kicker>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          {HIGHLIGHTS.map((repo) => (
+            <Blueprint key={repo.slug} id={repo.slug} className="flex scroll-mt-24 flex-col">
+              <Link href={repo.overview}>
+                <Image src={repo.print} alt={repo.title} width={1200} height={420}
+                  sizes="(max-width: 767px) 100vw, 528px" className="h-auto w-full border-b border-divider" />
+              </Link>
+              <div className="flex flex-1 flex-col gap-4 p-5 md:p-6">
+                <div className="flex flex-wrap items-center gap-3">
+                  <Image src={repo.logo} alt="" width={44} height={44} className="object-contain" />
+                  <h3 className="font-heading text-3xl font-semibold">{repo.title}</h3>
+                  <span className="ml-auto text-xs">{repo.license}</span>
+                </div>
+                <p className="text-sm leading-relaxed text-neutral-700">{repo.body}</p>
+                <div className="mt-auto flex flex-wrap items-center gap-5 text-sm font-medium text-steel-700">
+                  <Link href={repo.overview} className="underline underline-offset-4">{repo.action} ↗</Link>
+                  <a href={repo.href} className="inline-flex items-center gap-2 hover:underline">
+                    <Github size={16} aria-hidden /> <span className="sr-only">{repo.title} on </span>GitHub ↗
+                  </a>
+                </div>
+              </div>
+            </Blueprint>
+          ))}
+          {REPOS.map((repo) => (
+            <a key={repo.slug} id={repo.slug} href={repo.href}
+              className="group flex scroll-mt-24 items-start gap-4 border border-divider p-5 transition-colors hover:bg-surface md:p-6">
+              <Image src={repo.logo} width={48} height={48} alt="" className="shrink-0" />
+              <div className="flex-1">
+                <div className="flex flex-wrap items-center gap-x-3">
+                  <h3 className="font-heading text-2xl font-semibold group-hover:text-steel-700">{repo.title}</h3>
+                  <span className="text-xs">{repo.license}</span>
+                  <ArrowUpRight className="ml-auto" size={18} aria-hidden />
+                </div>
+                <p className="mt-2 text-sm leading-relaxed">{repo.body}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
       <section id="utilities" className="scroll-mt-24">
         <h2 className="mb-6 font-heading text-4xl font-semibold">Utilities</h2>
-        <Blueprint className="grid gap-px bg-divider md:grid-cols-3">
+        <Blueprint className="grid gap-px bg-divider md:grid-cols-2">
           {UTILITIES.map(({ slug, title, href, icon: Icon, body, status }) => (
             <Link key={slug} id={slug} href={href} className="group scroll-mt-24 bg-ground p-6 hover:bg-surface">
               <div className="mb-4 flex items-center justify-between">
-                {Icon ? <Icon className="h-12 w-12 bg-steel-900 p-2.5 text-ground" aria-hidden />
-                  : <Image src={NAVI.image} width={48} height={48} alt="" className="bg-[#10162f] p-1" />}
+                <Icon className="h-12 w-12 bg-steel-900 p-2.5 text-ground" aria-hidden />
                 <Kicker>{status}</Kicker>
               </div>
               <h3 className="flex items-center justify-between font-heading text-2xl font-semibold group-hover:text-steel-700">
@@ -144,31 +194,6 @@ export default function ToolsPage() {
             </Link>
           ))}
         </Blueprint>
-      </section>
-
-      <section id="open-source" className="scroll-mt-24">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <h2 className="font-heading text-4xl font-semibold">Open source</h2>
-          <a href="https://github.com/wbaxterh" className="inline-flex items-center gap-2 text-sm text-steel-700 hover:underline">
-            <Github size={18} aria-hidden /> @wbaxterh on GitHub
-          </a>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2">
-          {REPOS.map((repo) => (
-            <a key={repo.slug} id={repo.slug} href={repo.href}
-              className="group flex scroll-mt-24 items-start gap-4 border border-divider p-5 transition-colors hover:bg-surface md:p-6">
-              <Image src={repo.logo} width={48} height={48} alt="" className="shrink-0" />
-              <div className="flex-1">
-                <div className="flex flex-wrap items-center gap-x-3">
-                  <h3 className="font-heading text-2xl font-semibold group-hover:text-steel-700">{repo.title}</h3>
-                  <span className="text-xs text-neutral-600">{repo.license}</span>
-                  <ArrowUpRight className="ml-auto text-steel-700" size={18} aria-hidden />
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-700">{repo.body}</p>
-              </div>
-            </a>
-          ))}
-        </div>
       </section>
 
       <section id="products" className="scroll-mt-24">

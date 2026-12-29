@@ -1,6 +1,6 @@
 import { SITE } from "@/lib/site";
 import { HELIO, NAVI, TRICKBOOK } from "@/lib/products";
-import { FEATURED, REPOS } from "@/lib/tools";
+import { FEATURED, HIGHLIGHTS, REPOS } from "@/lib/tools";
 
 // Entity and product facts share constants with the visible pages.
 export const dynamic = "force-static";
@@ -35,11 +35,11 @@ Key facts:
 - [Tools and products](${SITE.url}/tools): Backscroll, ClipTube, Navi Notetaker, Helio, TrickBook, a free PDF merger and NDA signing with Huber Software
 ${FEATURED.map((tool) => `- [${tool.title}](${tool.href}): ${tool.status}. ${tool.body} ${tool.pricing} ${tool.note}
 ${tool.actions.map(([label, path]) => `  - [${label}](${tool.href}${path})`).join("\n")}`).join("\n")}
-- [Navi Notetaker](${SITE.url}${NAVI.path}): Windows private preview. ${NAVI.summary}
+- [Navi Notetaker](${SITE.url}${NAVI.path}): Open-source Windows preview. [Setup guide](${NAVI.setup})
 
 ## Open source
 
-${REPOS.map((repo) => `- [${repo.title}](${repo.href}) (${repo.license}): ${repo.body}`).join("\n")}
+${[...HIGHLIGHTS, ...REPOS].map((repo) => `- [${repo.title}](${repo.href}) (${repo.license}): ${repo.body}`).join("\n")}
 - [GitHub](https://github.com/wbaxterh): public repositories
 
 ## Optional

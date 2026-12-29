@@ -1,79 +1,51 @@
 import { Metadata } from "next";
-import { Blueprint, Kicker } from "@/components/brand/datum";
+import Image from "next/image";
+import Link from "next/link";
+import { Suspense } from "react";
 import { SITE } from "@/lib/site";
-import { ContactForm } from "./contact-form";
+import { TEAM } from "@/lib/team";
+import { ContactForm, TopicForm } from "./contact-form";
 
 export const metadata: Metadata = {
   title: "Contact | Talk With Wes",
-  description:
-    "Tell Wes what you are building, what needs fixing and where you need help. Start a conversation about the scope, budget and next step.",
+  description: "Tell Wes what you are building, what needs fixing and where you need help. Start a conversation about the scope, budget and next step.",
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto grid w-full max-w-6xl items-start gap-14 px-5 py-20 md:px-10 md:py-24 lg:grid-cols-[1fr_1.1fr] lg:gap-[88px]">
-      {/* Left: pitch + contact facts */}
-      <div className="flex flex-col gap-10">
-        <div className="flex flex-col gap-6">
-          <Kicker className="tracking-label">Contact</Kicker>
-          <h1 className="font-heading text-5xl font-semibold leading-[1.05] md:text-[56px]">
-            Tell me what you are building.
-          </h1>
-          <p className="max-w-md text-[17px] leading-[1.75] text-neutral-700">
-            A rough outline is enough to start. Tell me what you need,
-            what you have tried and any deadline or budget I should know
-            about. I will read it and we can work out the next step.
+    <div className="mx-auto grid w-full max-w-6xl items-start gap-7 px-5 py-9 md:px-10 md:py-16 lg:grid-cols-[4fr_5fr] lg:gap-x-16">
+      <div className="flex flex-col gap-5 lg:pt-6">
+        <h1 className="font-heading text-5xl font-semibold leading-none md:text-7xl">Talk to <span className="text-steel-700">Wes.</span></h1>
+        <div className="flex items-center gap-4">
+          <Image src={TEAM[0].image} width={88} height={88} priority alt="" className="size-16 rounded-full md:size-20" />
+          <div>
+            <p className="font-semibold">Wes Huber <span className="block text-sm font-normal text-neutral-700">Founder &amp; lead engineer</span></p>
+            <a href={`mailto:${SITE.email}`} className="text-sm text-steel-700 underline underline-offset-4">{SITE.email}</a>
+          </div>
+        </div>
+        <p className="max-w-lg text-[17px] leading-relaxed text-neutral-700">
+          A few sentences are enough. I’ll read your message and reply by email with the questions I’d ask first and a suggested next step.
+        </p>
+      </div>
+      <div className="border border-divider border-t-4 border-t-steel-800 bg-white p-5 sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:p-10">
+        <Suspense fallback={<ContactForm />}>
+          <TopicForm />
+        </Suspense>
+      </div>
+      <div className="flex flex-col gap-6 border-t border-divider pt-6 lg:col-start-1 lg:self-stretch">
+        <div>
+          <h2 className="font-heading text-2xl font-semibold">Partnerships and sales</h2>
+          <p className="mt-2 text-sm leading-relaxed text-neutral-700">
+            Talk to Tripp about distribution or a partnership.{" "}
+            <a href={`mailto:${SITE.partnershipsEmail}`} className="text-steel-700 underline underline-offset-4">{SITE.partnershipsEmail}</a>
           </p>
         </div>
-
-        <Blueprint className="flex flex-col divide-y divide-divider bg-divider">
-          <div className="flex flex-col gap-1.5 bg-ground px-6 py-5">
-            <div className="font-heading text-[10px] font-semibold tracking-kicker text-neutral-600">
-              EMAIL
-            </div>
-            <a
-              href={`mailto:${SITE.email}`}
-              className="text-[15.5px] text-steel-700 hover:text-steel-800"
-            >
-              {SITE.email}
-            </a>
-          </div>
-          <div className="flex flex-col gap-1.5 bg-ground px-6 py-5">
-            <div className="font-heading text-[10px] font-semibold tracking-kicker text-neutral-600">
-              PARTNERSHIPS
-            </div>
-            <a
-              href={`mailto:${SITE.partnershipsEmail}`}
-              className="text-[15.5px] text-steel-700 hover:text-steel-800"
-            >
-              {SITE.partnershipsEmail}
-            </a>
-          </div>
-          <div className="flex flex-col gap-1.5 bg-ground px-6 py-5">
-            <div className="font-heading text-[10px] font-semibold tracking-kicker text-neutral-600">
-              WORK DIRECTLY WITH
-            </div>
-            <div className="text-[15.5px]">Wes Huber</div>
-          </div>
-        </Blueprint>
-
+        <Link className="text-sm font-medium text-steel-700 hover:underline" href="/work">Explore recent projects ↗</Link>
         {SITE.bookingUrl && (
-          <div className="flex flex-col gap-4">
-            <Kicker>Or pick a time now</Kicker>
-            <iframe
-              src={SITE.bookingUrl}
-              title="Book a call with Wes"
-              className="h-[560px] w-full border border-divider bg-ground"
-            />
-          </div>
+          <iframe src={SITE.bookingUrl} title="Book a call with Wes" className="h-[560px] w-full border border-divider" />
         )}
       </div>
-
-      {/* Right: form */}
-      <Blueprint className="bg-neutral-100 p-8 md:p-11">
-        <ContactForm />
-      </Blueprint>
     </div>
   );
 }

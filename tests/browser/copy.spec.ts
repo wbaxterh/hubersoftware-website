@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const ROUTES = ["/", "/about", "/services", "/work", "/work/helio", "/work/trick-book", "/work/bluegrass-damage-appraisal", "/work/ai-support-platform", "/tools", "/tools/pdf-merger", "/contact", "/nda-sign", "/sign/nda", "/sign/helio-nda", "/privacy", "/terms"];
+const ROUTES = ["/", "/about", "/services", "/work", "/work/helio", "/work/trick-book", "/work/bluegrass-damage-appraisal", "/work/ai-support-platform", "/tools", "/tools/navi-notetaker", "/tools/pdf-merger", "/contact", "/nda-sign", "/sign/nda", "/sign/helio-nda", "/privacy", "/terms"];
 
 for (const width of [1440, 390]) {
   test(`all pages render without overflow at ${width}px`, async ({ page }) => {
@@ -37,6 +37,67 @@ for (const width of [1440, 390]) {
     }
   });
 }
+
+test("mobile visitors can reach Wes and carry the selected inquiry into Contact", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/services");
+  await expect(page.locator("main").getByRole("link", { name: "Talk to Wes" }).first()).toBeInViewport();
+  await page.getByRole("link", { name: "Discuss an agency project" }).click();
+  await expect(page.getByRole("textbox", { name: "YOUR NAME" })).toBeInViewport();
+  await expect(page.getByRole("button", { name: "White-label engineering" })).toHaveAttribute("aria-pressed", "true");
+  let needs: string[] = [];
+  await page.route("**/*", async route => {
+    if (["GET", "HEAD"].includes(route.request().method())) return route.continue();
+    needs = route.request().postDataJSON().needs;
+    await route.fulfill({ status: 200, json: { ok: true } });
+  });
+  await page.getByRole("textbox", { name: "YOUR NAME" }).fill("Agency test");
+  await page.getByRole("textbox", { name: "EMAIL", exact: true }).fill("agency@example.com");
+  await page.getByRole("textbox", { name: /WHAT ARE YOU TRYING TO SHIP/ }).fill("A client portal");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText("Message sent.")).toBeVisible();
+  expect(needs).toEqual(["White-label engineering"]);
+});
+
+test("mobile visitors can go from the catalog to Navi setup and the actual desktop screenshot", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/tools");
+  await page.getByRole("link", { name: "Explore Navi" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Navi Notetaker" })).toBeVisible();
+  const setup = page.getByRole("link", { name: "Set up on Windows" });
+  await expect(setup).toBeInViewport();
+  await expect(setup).toHaveAttribute("href", "https://wbaxterh.github.io/navi-notetaker/start");
+  const screenshot = page.getByRole("link", { name: /full-size screenshot/ });
+  await expect(screenshot).toHaveAttribute("href", "/work/navi-desktop.webp");
+  await screenshot.getByRole("img").evaluate((img: HTMLImageElement) => img.decode());
+});
+
+test("file order survives a failed merge and retry without uploading files", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const requests: string[] = [];
+  await page.route("**/*", async route => {
+    if (["GET", "HEAD"].includes(route.request().method())) return route.continue();
+    requests.push(route.request().postDataBuffer()?.toString() ?? "");
+    await route.fulfill(requests.length === 1
+      ? { status: 413, body: "Too large" }
+      : { status: 200, contentType: "application/pdf", body: "mock response" });
+  });
+  await page.goto("/tools/pdf-merger");
+  await page.getByLabel("Choose files").setInputFiles(["first.pdf", "second.pdf"].map(name => ({
+    name, mimeType: "application/pdf", buffer: Buffer.from("test"),
+  })));
+  await page.getByRole("button", { name: "Move second.pdf up" }).click();
+  const merge = page.getByRole("button", { name: "Merge files (2)" });
+  await merge.click();
+  await expect(page.locator("main").getByRole("alert")).toContainText("too large");
+  await merge.click();
+  await expect(page.getByRole("link", { name: "Download PDF" })).toHaveAttribute("href", /^blob:/);
+  expect(requests).toHaveLength(2);
+  for (const body of requests) expect(body).toMatch(/second\.pdf[\s\S]+first\.pdf/);
+  await page.getByRole("button", { name: "Merge more files" }).click();
+  await expect(page.getByText("Choose files", { exact: true })).toBeVisible();
+});
 
 test("contact copy reflects success and failure without sending a real message", async ({ page }) => {
   let fail = false;

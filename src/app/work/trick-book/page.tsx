@@ -65,6 +65,10 @@ export default function TrickBookCaseStudy() {
         <p className="max-w-2xl text-lg leading-[1.7] text-neutral-700">
           {TRICKBOOK.summary}
         </p>
+        <div className="flex flex-wrap gap-3 text-sm font-semibold">
+          <a className="button-motion bg-steel-900 px-5 py-3 text-white hover:bg-steel-700" href={TRICKBOOK.appStore}>App Store ↗</a>
+          <a className="button-motion bg-steel-900 px-5 py-3 text-white hover:bg-steel-700" href={TRICKBOOK.googlePlay}>Google Play ↗</a>
+        </div>
         <figure className="mt-2">
           <a href="/work/trickbook-website.webp" target="_blank" rel="noopener noreferrer"
             className="group block text-sm text-steel-700">
@@ -141,9 +145,7 @@ export default function TrickBookCaseStudy() {
         >
           Visit thetrickbook.com
         </a>
-        <a className="text-steel-700 underline" href="https://apps.apple.com/us/app/the-trick-book/id6446022788">App Store</a>
-        <a className="text-steel-700 underline" href="https://play.google.com/store/apps/details?id=com.thetrickbook.trickbook">Google Play</a>
-        <PrimaryCta href="/contact" className="ml-auto">
+        <PrimaryCta href="/contact?topic=product" className="ml-auto bg-steel-700 hover:bg-steel-900">
           Discuss an app
         </PrimaryCta>
       </div>
