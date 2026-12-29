@@ -194,7 +194,6 @@
   .hero-line:nth-child(2) > span { animation-delay: 90ms; }
   .hero-line:nth-child(3) > span { animation-delay: 180ms; }
   .hero-enter { animation: enter-softly 700ms cubic-bezier(.22, 1, .36, 1) both; }
-  .hero-eyebrow { animation-delay: 30ms; }
   .hero-lede { animation-delay: 180ms; }
   .hero-actions { animation-delay: 260ms; }
   .hero-panel { animation-delay: 180ms; }

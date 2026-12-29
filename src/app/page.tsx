@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Blueprint,
-  Kicker,
   PrimaryCta,
   SecondaryCta,
   SectionHeader,
@@ -105,9 +104,6 @@ export default function Home() {
       <section className="mx-auto w-full max-w-6xl px-5 py-10 md:px-10 md:py-16">
         <div className="grid items-center gap-9 lg:grid-cols-2 lg:gap-14">
           <div className="flex flex-col gap-5 md:gap-6">
-            <Kicker className="hero-enter hero-eyebrow tracking-label">
-              Product engineering &nbsp;/&nbsp; {SITE.locationLine}
-            </Kicker>
             <h1 className="hero-title font-heading text-[clamp(2.5rem,14vw,5.5rem)] font-semibold leading-[1.02] lg:text-[min(7vw,5.125rem)]">
               {SITE.taglineLines.map((line, i) => (
                 <Fragment key={line}>
