@@ -18,13 +18,14 @@ test('site-wide copy drops stale product facts, profile totals and blanket guara
   }
   const discovery = await readFile('.next/server/app/llms.txt.body', 'utf8');
   assert.ok(!stale.test(discovery));
-  for (const fact of ['HLink', 'HView', '4,900+', '3-month trial', 'illustrative data']) assert.ok(discovery.includes(fact), fact);
+  for (const fact of ['HLink', 'HView', '8,294', '3-month trial', 'illustrative data']) assert.ok(discovery.includes(fact), fact);
 });
 
-test('Helio listings use the current HView screen and visibly disclose demo data', async () => {
+test('Helio listings pair HView and HLink with a visible demo disclosure', async () => {
   for (const route of ['', 'work', 'tools', 'work/helio']) {
     const html = await built(route);
-    for (const copy of ['HLink', 'HView', 'Illustrative data', 'helio-hview-overview.webp']) assert.ok(html.includes(copy), `${copy} on /${route}`);
+    const preview = route === '' || route === 'work' ? 'helio-card.webp' : 'helio-preview.webp';
+    for (const copy of ['HLink', 'HView', 'Illustrative data', preview]) assert.ok(html.includes(copy), `${copy} on /${route}`);
     assert.ok(!html.includes('/work/helio.webp'), `Old image on /${route}`);
   }
   const html = await built('work/helio');
@@ -41,7 +42,7 @@ test('Helio listings use the current HView screen and visibly disclose demo data
 test('TrickBook product facts agree across catalog, homepage and case study', async () => {
   for (const route of ['', 'work', 'tools', 'work/trick-book']) {
     const copy = text(await built(route));
-    for (const fact of ['TrickBook', '4,900+', 'Kaori', 'App Store', 'Google Play']) assert.ok(copy.includes(fact), `${fact} on /${route}`);
+    for (const fact of ['TrickBook', '8,294', 'Kaori', 'App Store', 'Google Play']) assert.ok(copy.includes(fact), `${fact} on /${route}`);
   }
 });
 

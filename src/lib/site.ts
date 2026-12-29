@@ -1,6 +1,6 @@
 // Single source of truth for entity facts. Values from the NC Articles of
 // Organization (SOSID 3098557, filed 2025-08-04) and the brand guidelines.
-const TAGLINE_LINES = ["Smart Software", "for the Age of", "Intelligence"] as const;
+const TAGLINE_LINES = ["Smart software", "for the age of", "intelligence"] as const;
 const TAGLINE = TAGLINE_LINES.join(" ");
 
 export const SITE = {
@@ -11,7 +11,7 @@ export const SITE = {
   foundingDate: "2025-08-04",
   tagline: TAGLINE,
   taglineLines: TAGLINE_LINES,
-  socialImage: "/og.png?v=20261202",
+  socialImage: "/og.png?v=20261229-3",
   description:
     `${TAGLINE}. Product engineering, AI systems and white-label development by Huber Software, a three-person team in Long Beach.`,
   email: "wes@hubersoftware.com",

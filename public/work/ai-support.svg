@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" font-family="Arial, sans-serif">
+  <title>AI support for voice and chat</title>
+  <desc>Illustration of an activation request routed through verification and key delivery, alongside a sample chat.</desc>
+  <defs>
+    <linearGradient id="field" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#04616e"/>
+      <stop offset=".48" stop-color="#11b5a1"/>
+      <stop offset="1" stop-color="#9affc9"/>
+    </linearGradient>
+    <linearGradient id="console" x2=".7" y2="1">
+      <stop stop-color="#142e38"/>
+      <stop offset="1" stop-color="#071821"/>
+    </linearGradient>
+    <linearGradient id="sound">
+      <stop stop-color="#67ccff"/>
+      <stop offset=".52" stop-color="#45f8c9"/>
+      <stop offset="1" stop-color="#bcf879"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-35%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#00282c" flood-opacity=".46"/>
+    </filter>
+    <path id="wave" d="M-100 330 Q70-35 360 166 T910 6" fill="none" stroke="#afffe8" stroke-width="1.5"/>
+    <g id="lines">
+      <use href="#wave"/>
+      <use href="#wave" y="12"/>
+      <use href="#wave" y="24"/>
+      <use href="#wave" y="36"/>
+      <use href="#wave" y="48"/>
+      <use href="#wave" y="60"/>
+    </g>
+    <g id="check">
+      <circle r="16" fill="#1d4b4b" stroke="#49dfbe" stroke-width="2"/>
+      <path d="m-7 0 5 5 9-10" fill="none" stroke="#72ffce" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+  <path fill="url(#field)" d="M0 0h800v600H0z"/>
+  <g opacity=".35">
+    <use href="#lines" y="-155"/>
+    <use href="#lines" y="-83"/>
+    <use href="#lines" y="-11"/>
+    <g transform="rotate(180 400 300)">
+      <use href="#lines" y="-155"/>
+      <use href="#lines" y="-83"/>
+      <use href="#lines" y="-11"/>
+    </g>
+  </g>
+  <g transform="rotate(-4 350 280)">
+    <rect x="59" y="65" width="594" height="427" rx="25" fill="url(#console)" stroke="#45717b" stroke-width="2" filter="url(#shadow)"/>
+    <path d="M60 143h592" stroke="#40525c"/>
+    <g fill="#f6ffff" font-weight="bold">
+      <path d="M100 99v12m9-20v28m9-35v42m9-30v18m9-14v10" fill="none" stroke="#67ffd3" stroke-width="5" stroke-linecap="round"/>
+      <text x="156" y="116" font-size="32">AI Support</text>
+      <circle cx="535" cy="105" r="6" fill="#70f6c0"/>
+      <text x="551" y="112" font-size="22" fill="#8ff7d6">Voice</text>
+    </g>
+    <path d="M99 199v4m11-12v20m11-15v10m11-19v28m11-33v38m11-49v60m11-54v48m11-34v20m11-15v10m11-18v26m11-35v44m11-50v56m11-35v14m11-21v28m11-19v10m11-8v6m11-11v16m11-26v36m11-45v54m11-66v78m11-63v48m11-36v24m11-21v18m11-23v28m11-45v62m11-51v40m11-29v18m11-14v10m11-8v6m11-12v18m11-27v36m11-42v48m11-38v28m11-18v8m11-23v38m11-50v62m11-64v66m11-52v38m11-27v16m11-13v10m11-26v42m11-49v56m11-46v36m11-26v16m11-14v12m11-19v26m11-17v8m11-6v4"
+      fill="none" stroke="url(#sound)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M110 303v133" stroke="#357278" stroke-width="3"/>
+    <use href="#check" x="110" y="303"/>
+    <use href="#check" x="110" y="369"/>
+    <use href="#check" x="110" y="435"/>
+    <g fill="#edfffa" font-size="25" font-weight="bold">
+      <text x="143" y="312">Activation</text>
+      <text x="143" y="378">Account verified</text>
+      <text x="143" y="444">Key sent</text>
+    </g>
+  </g>
+  <g transform="rotate(5 567 404)">
+    <rect x="389" y="252" width="361" height="290" rx="26" fill="#f6fffe" filter="url(#shadow)"/>
+    <path d="M421 277h26q4 0 4 4v15q0 4-4 4h-14l-10 8v-8h-2q-4 0-4-4v-15q0-4 4-4" fill="#087568"/>
+    <text x="466" y="300" font-size="27" font-weight="bold" fill="#102f38">Live chat</text>
+    <rect x="431" y="325" width="292" height="62" rx="19" fill="#0c615a"/>
+    <text x="450" y="365" font-size="24" fill="#fff">I lost my activation key.</text>
+    <rect x="414" y="405" width="291" height="109" rx="19" fill="#dff3ef"/>
+    <g font-size="23" fill="#123b3d">
+      <text x="434" y="437">I can help with that.</text>
+      <text x="434" y="466">First, let’s verify your</text>
+      <text x="434" y="495">account.</text>
+    </g>
+  </g>
+</svg>

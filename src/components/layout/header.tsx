@@ -54,7 +54,7 @@ export function Header() {
             href="/contact"
             className="button-motion bg-steel px-5 py-2.5 font-heading text-[13.5px] font-semibold text-ground hover:bg-steel-600"
           >
-            Book a call
+            Contact us
           </Link>
         </nav>
 
@@ -96,7 +96,7 @@ export function Header() {
             onClick={() => setIsMenuOpen(false)}
             className="button-motion mt-5 block bg-steel px-5 py-3.5 text-center font-heading text-[15px] font-semibold text-ground"
           >
-            Book a call
+            Contact us
           </Link>
         </nav>
       )}

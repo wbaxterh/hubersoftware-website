@@ -1,11 +1,11 @@
 import { test, expect } from "@playwright/test";
 
-const TAGLINE = "Smart Software for the Age of Intelligence";
+const TAGLINE = "Smart software for the age of intelligence";
 
 test("social preview retains the navy brand canvas and the correct dimensions", async ({ page }) => {
   await page.goto("/");
   const image = await page.evaluate(async () => {
-    const blob = await (await fetch("/og.png?v=20261202")).blob();
+    const blob = await (await fetch("/og.png?v=20261229-3")).blob();
     const bitmap = await createImageBitmap(blob);
     const canvas = document.createElement("canvas"); canvas.width = 1200; canvas.height = 630;
     const context = canvas.getContext("2d")!; context.drawImage(bitmap, 0, 0);
@@ -28,7 +28,8 @@ for (const width of [1440, 768, 390]) {
     });
     expect(palette).toEqual(["#f2f2f3", "#1d1f20", "#5980a6"]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await expect(page.locator("main").getByRole("link", { name: "Book a call with Wes", exact: true })).toBeVisible();
+    await expect(page.locator("main").getByRole("link", { name: "Talk to Wes", exact: true })).toHaveAttribute("href", "/contact");
+    await expect(page.getByRole("link", { name: /Read the case study/ })).toBeInViewport();
   });
 }
 
@@ -72,7 +73,7 @@ test("changing motion preference and focusing a hidden section never leave conte
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await expect.poll(() => page.locator(".reveal-pending").count()).toBeGreaterThan(0);
-  const cta = page.locator("main").getByRole("link", { name: "Book a call", exact: true });
+  const cta = page.locator("main").getByRole("link", { name: "Tell us about your project", exact: true });
   await cta.focus();
   expect(await cta.evaluate((element) => {
     for (let node: Element | null = element; node; node = node.parentElement) if (node.classList.contains("reveal-pending")) return false;

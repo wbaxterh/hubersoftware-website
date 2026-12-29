@@ -7,22 +7,48 @@ test('built tools catalog includes Backscroll with accurate beta/free/Pro disclo
   assert.ok(html.includes('id="backscroll"'));
   for (const name of ['Backscroll', 'Helio', 'TrickBook', 'PDF Merger', 'NDA Signing']) assert.ok(html.includes(name));
   for (const href of ['https://backscroll.hubersoftware.com/', 'https://backscroll.hubersoftware.com/install.html']) assert.ok(html.includes(`href="${href}"`));
-  for (const copy of ['PUBLIC BETA', '1,000 messages per export', 'paid Pro', 'not a Chrome Web Store listing', 'Discord account risk']) assert.ok(html.includes(copy));
+  for (const copy of ['Public beta', '1,000 messages per export', 'Paid Pro', 'not a Chrome Web Store listing', 'Discord account at risk', 'Analyst skill']) assert.ok(html.includes(copy), copy);
   assert.ok(!html.includes('github.com/wbaxterh/backscroll'), 'Do not expose a private repository as a download or open-source tool.');
   const image = await readFile('public/work/backscroll.webp');
   assert.equal(image.subarray(0, 4).toString(), 'RIFF'); assert.equal(image.subarray(8, 12).toString(), 'WEBP');
+});
+
+test('ClipTube links to the local trimmer and Windows setup, and public projects have working catalog assets', async () => {
+  const html = await readFile('.next/server/app/tools.html', 'utf8');
+  const discovery = await readFile('.next/server/app/llms.txt.body', 'utf8');
+  for (const href of ['https://cliptube.hubersoftware.com/trim.html', 'https://cliptube.hubersoftware.com/#how', 'https://backscroll.hubersoftware.com/agents.html']) {
+    assert.ok(html.includes(`href="${href}"`) && discovery.includes(href), href);
+  }
+  assert.ok(html.includes('One free export per UTC day'));
+  assert.ok(!html.includes('github.com/wbaxterh/youtube-clip-exporter'));
+  const images = [...html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map(([, src]) => {
+    const url = new URL(src, 'https://hubersoftware.com');
+    return url.searchParams.get('url') || url.pathname;
+  });
+  for (const slug of ['tide', 'pokedocs', 'teams2kb', 'kith', 'compact-lint', 'vouched', 'basilisk']) {
+    const url = `https://github.com/wbaxterh/${slug}`;
+    assert.ok(html.includes(`href="${url}"`) && discovery.includes(url), slug);
+    const logo = images.find((path) => path === `/tools/${slug}.svg` || path === `/tools/${slug}.png`);
+    assert.ok(logo && (await readFile(`public${logo}`)).length, slug);
+  }
 });
 
 test('tools metadata and collection schema identify this page and the real publisher', async () => {
   const html = await readFile('.next/server/app/tools.html', 'utf8');
   assert.ok(html.includes('rel="canonical" href="https://hubersoftware.com/tools"'));
   assert.ok(html.includes('property="og:url" content="https://hubersoftware.com/tools"'));
-  assert.ok(html.includes('property="og:title" content="Tools &amp; Products: Backscroll, Helio and More"'));
+  assert.ok(html.includes('property="og:title" content="Tools &amp; Open Source: Backscroll, ClipTube and More"'));
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
   const collection = blocks.find((block) => block['@type'] === 'CollectionPage');
   assert.equal(collection.url, 'https://hubersoftware.com/tools');
   assert.equal(collection.publisher['@id'], 'https://hubersoftware.com/#organization');
-  assert.equal(collection.mainEntity.numberOfItems, 3);
+  const items = collection.mainEntity.itemListElement;
+  assert.equal(collection.mainEntity.numberOfItems, items.length);
+  assert.equal(new Set(items.map(({ item }) => item.url)).size, 14);
+  const navi = collection.mainEntity.itemListElement.find(({item}) => item.name === 'Navi Notetaker');
+  assert.equal(navi.item.url, 'https://hubersoftware.com/tools/navi-notetaker');
+  const preview = await readFile('.next/server/app/tools/navi-notetaker.html', 'utf8');
+  assert.ok(preview.includes('PRIVATE PREVIEW') && preview.includes('selected transcript'));
   assert.equal(collection.mainEntity.itemListElement[0].item.url, 'https://backscroll.hubersoftware.com/');
   for (const block of blocks) assert.ok(!/"(?:aggregateRating|review)"\s*:/.test(JSON.stringify(block)));
 });

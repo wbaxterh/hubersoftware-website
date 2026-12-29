@@ -9,10 +9,10 @@ import {
   SecondaryCta,
   SectionHeader,
 } from "@/components/brand/datum";
-import { STATS } from "@/lib/stats";
+import { ArrowUpRight } from "lucide-react";
 import { SITE } from "@/lib/site";
 import { Reveal } from "@/components/brand/reveal";
-import { HELIO, TRICKBOOK } from "@/lib/products";
+import { AI_SUPPORT, HELIO, TRICKBOOK } from "@/lib/products";
 import { TEAM } from "@/lib/team";
 
 export const metadata: Metadata = {
@@ -21,49 +21,49 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const CLIENTS = [
-  "Bluegrass Damage Appraisal",
-  "TechInnovators",
-  "Interact Brands",
-];
+const SERVICES = [
+  ["product-engineering", "Launch a product", "Build a first release for the web or mobile."],
+  ["ai-engineering", "Add AI to your software", "Connect voice and chat to your data and tools."],
+  ["white-label", "Extend your agency", "Bring in engineers under your own brand."],
+] as const;
 
 const WORK: Array<{
   kicker: string;
   title: string;
   href: string;
-  label: string;
+  logo?: string;
   body: string;
-  image?: string;
-  alt?: string;
+  image: string;
+  alt: string;
   imageNote?: string;
 }> = [
   {
     kicker: "OUR PRODUCT",
     title: "Helio",
     href: "/work/helio",
-    label: "HELIO",
-    body: HELIO.summary,
-    image: HELIO.screens[0].image,
-    alt: HELIO.screens[0].alt,
+    logo: HELIO.logo,
+    body: "HLink reads factory equipment. HView helps a shift lead trace a stopped mill back to a spindle alarm and see what changed before it stopped.",
+    image: HELIO.card,
+    alt: HELIO.previewAlt,
     imageNote: HELIO.demoLabel,
   },
   {
     kicker: "OUR PRODUCT",
     title: TRICKBOOK.name,
     href: "/work/trick-book",
-    label: "TRICK BOOK APP",
+    logo: TRICKBOOK.logo,
     body: TRICKBOOK.summary,
-    image: "/work/trick-book.webp",
-    alt: "TrickBook website preview",
+    image: TRICKBOOK.card,
+    alt: TRICKBOOK.previewAlt,
   },
   {
     kicker: "CLIENT PLATFORM",
-    title: "Bluegrass Damage Appraisal",
-    href: "/work/bluegrass-damage-appraisal",
-    label: "CLAIMS PLATFORM",
-    body: "A claims platform delivered over six months. One backend API, separate portals for appraisers, adjusters and clients, and AWS infrastructure with automated deployments.",
-    image: "/work/bluegrass-claims.webp",
-    alt: "Bluegrass Damage Appraisal admin portal: the claims management table",
+    title: AI_SUPPORT.name,
+    href: AI_SUPPORT.href,
+    body: AI_SUPPORT.summary,
+    image: AI_SUPPORT.card,
+    alt: AI_SUPPORT.previewAlt,
+    imageNote: AI_SUPPORT.note,
   },
 ];
 
@@ -92,13 +92,13 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <section className="mx-auto w-full max-w-6xl px-5 pb-20 pt-16 md:px-10 md:pb-[88px] md:pt-[108px]">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-[72px]">
-          <div className="flex flex-col gap-7">
+      <section className="mx-auto w-full max-w-6xl px-5 py-10 md:px-10 md:py-16">
+        <div className="grid items-center gap-9 lg:grid-cols-2 lg:gap-14">
+          <div className="flex flex-col gap-5 md:gap-6">
             <Kicker className="hero-enter hero-eyebrow tracking-label">
               Product engineering &nbsp;/&nbsp; {SITE.locationLine}
             </Kicker>
-            <h1 className="hero-title font-heading text-5xl font-semibold leading-[1.02] md:text-6xl lg:text-[82px]">
+            <h1 className="hero-title font-heading text-[clamp(2.5rem,14vw,5.5rem)] font-semibold leading-[1.02] lg:text-[min(7vw,5.125rem)]">
               {SITE.taglineLines.map((line, i) => (
                 <Fragment key={line}>
                   {i > 0 && " "}
@@ -106,54 +106,45 @@ export default function Home() {
                 </Fragment>
               ))}
             </h1>
-            <div className="hero-rule" aria-hidden="true" />
-            <p className="hero-enter hero-lede max-w-lg text-lg leading-[1.7] text-neutral-700">
-              We build software and help turn it into a business. Wes leads
-              the engineering, Kat handles brand and marketing, and Tripp
-              handles sales and partnerships. A family team in Long Beach,
-              working directly with founders and agencies.
+            <p className="hero-enter hero-lede max-w-md text-lg leading-relaxed text-neutral-700">
+              We build web apps, mobile apps and AI systems for founders and
+              agencies. Work directly with the three Hubers, from your first
+              prototype to launch.
             </p>
-            <div className="hero-enter hero-actions flex flex-wrap items-center gap-5">
-              <PrimaryCta href="/contact">Book a call with Wes</PrimaryCta>
-              <SecondaryCta href="/services">See what we do</SecondaryCta>
+            <div className="hero-enter hero-actions flex flex-wrap items-center gap-3">
+              <PrimaryCta href="/contact" className="bg-steel-700 px-5">Talk to Wes</PrimaryCta>
+              <SecondaryCta href="/work">See our work</SecondaryCta>
             </div>
           </div>
 
-          <Blueprint className="hero-enter hero-panel flex flex-col divide-y divide-divider bg-divider">
-            {STATS.map((s) => (
-              <Link
-                key={s.label}
-                href={s.sourceUrl}
-                className="flex flex-col gap-1.5 bg-ground px-6 py-6 transition-colors hover:bg-surface"
-                {...(s.sourceUrl.startsWith("http")
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
-              >
-                <div className="font-heading text-4xl font-semibold leading-none text-steel-700">
-                  {s.value}
-                </div>
-                <div className="text-[13.5px] leading-snug text-neutral-600">
-                  {s.label}
-                </div>
-              </Link>
-            ))}
-          </Blueprint>
+          <Link href="/work/bluegrass-damage-appraisal" className="hero-enter hero-panel group block overflow-hidden bg-steel-900 text-ground">
+            <div className="p-6 md:p-8">
+              <Kicker className="text-steel-400">Case study / Bluegrass Damage Appraisal</Kicker>
+              <h2 className="mt-3 font-heading text-3xl font-semibold leading-tight md:text-4xl">
+                One claims platform. Three portals. Live in six months.
+              </h2>
+            </div>
+            <div className="image-frame relative mx-6 aspect-[16/9] overflow-hidden md:mx-8">
+              <Image priority fill sizes="(min-width: 1024px) 450px, 90vw"
+                src="/work/bluegrass-claims.webp" alt="Bluegrass claims dashboard showing assignments and review status"
+                className="object-cover object-top" />
+            </div>
+            <span className="flex items-center justify-between px-6 py-5 text-sm font-medium group-hover:underline md:px-8">
+              Read the case study <ArrowUpRight size={18} aria-hidden />
+            </span>
+          </Link>
         </div>
       </section>
 
-      {/* Trusted by */}
-      <section className="border-y border-divider bg-surface">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-10 gap-y-3 px-5 py-6 md:px-10">
-          <span className="font-heading text-[10.5px] font-semibold uppercase tracking-kicker text-neutral-600">
-            Client work
-          </span>
-          {CLIENTS.map((name, i) => (
-            <span key={name} className="flex items-center gap-10">
-              <span className="text-[15px] text-neutral-700">{name}</span>
-              {i < CLIENTS.length - 1 && (
-                <span className="hidden h-3.5 w-px bg-divider sm:block" />
-              )}
-            </span>
+      <section aria-label="Services" className="border-y border-divider bg-surface">
+        <div className="mx-auto grid max-w-6xl divide-y divide-divider px-5 md:grid-cols-3 md:divide-x md:divide-y-0 md:px-10">
+          {SERVICES.map(([id, title, body]) => (
+            <Link key={id} href={`/services#${id}`} className="group py-6 md:px-6 md:first:pl-0 md:last:pr-0">
+              <h2 className="flex items-center justify-between gap-2 font-heading text-2xl font-semibold group-hover:text-steel-700">
+                {title} <ArrowUpRight className="shrink-0 text-steel-700" size={18} aria-hidden />
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-700">{body}</p>
+            </Link>
           ))}
         </div>
       </section>
@@ -167,28 +158,21 @@ export default function Home() {
         <div className="mt-12 grid gap-7 md:grid-cols-3">
           {WORK.map((w, i) => (
             <Link key={w.title} href={w.href} data-reveal="" data-reveal-delay={i * 75} className="work-card group flex flex-col gap-4">
-              {w.image ? (
-                <Blueprint className="image-frame relative aspect-[4/3]">
-                  <Image
-                    src={w.image}
-                    alt={w.alt ?? w.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className={w.imageNote ? "bg-steel-900 object-contain" : "object-cover object-top"}
-                  />
-                </Blueprint>
-              ) : (
-                <Blueprint className="hatch flex aspect-[4/3] items-end p-4">
-                  <span className="font-heading text-[10px] tracking-wordmark text-neutral-600">
-                    {w.label}
-                  </span>
-                </Blueprint>
-              )}
+              <Blueprint className="image-frame relative aspect-[4/3]">
+                <Image
+                  src={w.image}
+                  alt={w.alt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover"
+                />
+              </Blueprint>
               <div className="flex flex-col gap-2">
                 <div className="font-heading text-[10px] font-semibold tracking-kicker text-steel-700">
                   {w.kicker}
                 </div>
-                <h3 className="font-heading text-2xl leading-tight transition-colors group-hover:text-steel-700">
+                <h3 className="flex items-center gap-2 font-heading text-2xl leading-tight transition-colors group-hover:text-steel-700">
+                  {w.logo && <Image src={w.logo} width={24} height={24} alt="" />}
                   {w.title}
                 </h3>
                 <p className="text-[14.5px] leading-[1.7] text-neutral-700">
@@ -206,7 +190,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-5 py-20 md:px-10 md:py-24">
           <Reveal className="grid gap-4 md:grid-cols-[200px_1fr] md:items-end md:gap-12">
             <div className="font-heading text-[11px] font-semibold uppercase tracking-kicker text-steel-400">
-              The team
+              The team / 10+ years shipping software
             </div>
             <h2 className="max-w-xl font-heading text-3xl font-semibold leading-tight md:text-[40px]">
               You will know all three of us by name.
@@ -288,7 +272,7 @@ export default function Home() {
             </p>
           </div>
           <PrimaryCta href="/contact" className="px-9 py-[18px] text-base">
-            Book a call
+            Tell us about your project
           </PrimaryCta>
         </Reveal>
       </section>

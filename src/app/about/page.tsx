@@ -39,9 +39,9 @@ export default function AboutPage() {
       {/* Intro */}
       <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-[72px]">
         <div className="flex flex-col gap-6">
-          <Kicker className="tracking-label">About</Kicker>
-          <h1 className="font-heading text-5xl font-semibold leading-[1.05] md:text-6xl">
-            A family team. Built around the work.
+          <Kicker className="tracking-label">Our culture</Kicker>
+          <h1 className="text-balance font-heading text-5xl font-semibold leading-[1.05] md:text-6xl">
+            We build the best and we <span className="text-steel-700">have fun doing it.</span>
           </h1>
           <figure className="mt-4 flex flex-col gap-3">
             <Blueprint className="relative aspect-[3/2] bg-neutral-100">

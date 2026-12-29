@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const tagline = 'Smart Software for the Age of Intelligence';
+const tagline = 'Smart software for the age of intelligence';
 const built = (file) => readFile(join('.next/server/app', file), 'utf8');
 
 test('homepage, social metadata, publisher schema and footer use the approved tagline', async () => {
@@ -12,8 +12,8 @@ test('homepage, social metadata, publisher schema and footer use the approved ta
   assert.equal(title, `Huber Software | ${tagline}`);
   const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
   assert.equal(heading, tagline);
-  assert.ok(html.includes('property="og:title" content="Huber Software | Smart Software for the Age of Intelligence"'));
-  assert.ok(html.includes('og.png?v=20261202'));
+  assert.ok(html.includes(`property="og:title" content="Huber Software | ${tagline}"`));
+  assert.ok(html.includes('og.png?v=20261229-3'));
   assert.ok(!html.toLowerCase().includes('software for teams that are not enterprises yet'));
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
   const organization = blocks.flatMap((block) => block['@graph'] || [block]).find((entity) => entity['@type'] === 'Organization');
@@ -46,5 +46,5 @@ test('brand colors are preserved and new decorative motion is finite and reduced
   const image = await readFile('public/og.png');
   assert.equal(image.readUInt32BE(16), 1200); assert.equal(image.readUInt32BE(20), 630);
   const svg = await readFile('public/og.svg', 'utf8');
-  for (const line of ['Smart Software', 'for the Age of', 'Intelligence']) assert.ok(svg.includes(line));
+  for (const line of ['Smart software', 'for the age of', 'intelligence']) assert.ok(svg.includes(line));
 });

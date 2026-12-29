@@ -1,5 +1,6 @@
 import { SITE } from "@/lib/site";
-import { HELIO, TRICKBOOK } from "@/lib/products";
+import { HELIO, NAVI, TRICKBOOK } from "@/lib/products";
+import { FEATURED, REPOS } from "@/lib/tools";
 
 // Entity and product facts share constants with the visible pages.
 export const dynamic = "force-static";
@@ -31,9 +32,14 @@ Key facts:
 
 ## Tools
 
-- [Tools and products](${SITE.url}/tools): Backscroll, Helio, TrickBook, a free PDF merger and NDA signing with Huber Software
-- [Backscroll](https://backscroll.hubersoftware.com/): local-first Discord chat exporter for Chrome; six file formats, a free 1,000-message cap, optional paid Pro and a separate local agent skill. Manual-install public beta with Discord account risk, not a Chrome Web Store listing.
-- [Backscroll install guide](https://backscroll.hubersoftware.com/install.html): current client download, SHA-256 checksum and manual-install steps
+- [Tools and products](${SITE.url}/tools): Backscroll, ClipTube, Navi Notetaker, Helio, TrickBook, a free PDF merger and NDA signing with Huber Software
+${FEATURED.map((tool) => `- [${tool.title}](${tool.href}): ${tool.status}. ${tool.body} ${tool.pricing} ${tool.note}
+${tool.actions.map(([label, path]) => `  - [${label}](${tool.href}${path})`).join("\n")}`).join("\n")}
+- [Navi Notetaker](${SITE.url}${NAVI.path}): Windows private preview. ${NAVI.summary}
+
+## Open source
+
+${REPOS.map((repo) => `- [${repo.title}](${repo.href}) (${repo.license}): ${repo.body}`).join("\n")}
 - [GitHub](https://github.com/wbaxterh): public repositories
 
 ## Optional

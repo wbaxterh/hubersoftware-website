@@ -107,7 +107,7 @@ npm run lint
 
 ## Tools catalog checks
 
-After `npm run build`, run `npm run test:tools` to verify the generated `/tools` page, its canonical/social metadata, publisher-linked collection schema, and Backscroll's public-beta/free/Pro disclosures. Backscroll links to its own product site and manual-install guide; its private source repository is not a public download.
+After `npm run build`, run `npm run test:tools` to verify the generated `/tools` page, its metadata, collection schema, product links and open-source assets. `src/lib/tools.ts` supplies Backscroll, ClipTube and the open-source catalog to both the page and `llms.txt`. Link to public product and setup pages for private tools. Check the repository license before adding an open-source entry.
 
 ## Brand and motion
 

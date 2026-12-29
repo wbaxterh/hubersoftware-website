@@ -24,7 +24,7 @@ for (const width of [1440, 390]) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/work/helio");
     const figures = page.locator("main figure");
-    await expect(figures).toHaveCount(3);
+    await expect(figures).toHaveCount(4);
     for (const figure of await figures.all()) {
       await figure.scrollIntoViewIfNeeded();
       const image = figure.getByRole("img");

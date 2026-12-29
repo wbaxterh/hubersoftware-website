@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Blueprint, Kicker } from "@/components/brand/datum";
 import { JsonLd, breadcrumbs } from "@/components/seo/json-ld";
-import { HELIO, TRICKBOOK } from "@/lib/products";
+import { AI_SUPPORT, HELIO, TRICKBOOK } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Work | Products and Client Platforms",
@@ -16,39 +16,41 @@ const STUDIES: Array<{
   kicker: string;
   title: string;
   href: string;
-  label: string;
+  logo?: string;
   summary: string;
   facts: string[];
-  image?: string;
-  alt?: string;
+  image: string;
+  cardBackground?: string;
+  alt: string;
   imageNote?: string;
 }> = [
   {
     kicker: "OUR PRODUCT",
     title: "Helio",
     href: "/work/helio",
-    label: "HELIO",
+    logo: HELIO.logo,
     summary: HELIO.summary,
     facts: ["HLINK + HVIEW", "MACHINE MONITORING", HELIO.trial.toUpperCase()],
-    image: HELIO.screens[0].image,
-    alt: HELIO.screens[0].alt,
+    image: HELIO.card,
+    cardBackground: "bg-[#5254fb]",
+    alt: HELIO.previewAlt,
     imageNote: HELIO.demoLabel,
   },
   {
     kicker: "OUR PRODUCT",
     title: TRICKBOOK.name,
     href: "/work/trick-book",
-    label: "TRICK BOOK APP",
+    logo: TRICKBOOK.logo,
     summary: TRICKBOOK.summary,
     facts: ["APP STORE", "GOOGLE PLAY", `${TRICKBOOK.mappedSpots} SPOTS`],
-    image: "/work/trick-book.webp",
-    alt: "TrickBook website preview",
+    image: TRICKBOOK.card,
+    cardBackground: "bg-[#ffec38]",
+    alt: TRICKBOOK.previewAlt,
   },
   {
     kicker: "CLIENT PLATFORM",
     title: "Bluegrass Damage Appraisal",
     href: "/work/bluegrass-damage-appraisal",
-    label: "CLAIMS PLATFORM",
     summary:
       "A claims platform delivered over six months: one backend API, three user portals and AWS infrastructure with automated deployments.",
     facts: ["6 MONTHS", "3 PORTALS", "CLIENT REVIEW"],
@@ -57,12 +59,14 @@ const STUDIES: Array<{
   },
   {
     kicker: "CLIENT PLATFORM",
-    title: "AI Support Platform",
-    href: "/work/ai-support-platform",
-    label: "AI PLATFORM",
-    summary:
-      "A LangGraph-based support platform for voice and chat, with knowledge retrieval, controlled account operations and conversation evaluations.",
-    facts: ["VOICE + CHAT", "RAG", "EVALS"],
+    title: AI_SUPPORT.name,
+    href: AI_SUPPORT.href,
+    summary: AI_SUPPORT.summary,
+    image: AI_SUPPORT.card,
+    cardBackground: "bg-gradient-to-br from-[#04616e] to-[#9affc9]",
+    alt: AI_SUPPORT.previewAlt,
+    imageNote: AI_SUPPORT.note,
+    facts: ["VOICE + CHAT", "LANGGRAPH", "ACCOUNT VERIFICATION"],
   },
 ];
 
@@ -88,29 +92,22 @@ export default function WorkPage() {
         {STUDIES.map((s) => (
           <Link key={s.href} href={s.href} className="group">
             <Blueprint className="grid gap-px bg-divider md:grid-cols-[1.1fr_2fr]">
-              {s.image ? (
-                <div className="relative min-h-[180px] overflow-hidden">
-                  <Image
-                    src={s.image}
-                    alt={s.alt ?? s.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 35vw"
-                    className={s.imageNote ? "bg-steel-900 object-contain" : "object-cover object-top"}
-                  />
-                </div>
-              ) : (
-                <div className="hatch flex min-h-[180px] items-end p-4">
-                  <span className="font-heading text-[10px] tracking-wordmark text-neutral-600">
-                    {s.label}
-                  </span>
-                </div>
-              )}
+              <div className={`relative min-h-[180px] overflow-hidden ${s.cardBackground ? `${s.cardBackground} pb-[75%]` : ""}`}>
+                <Image
+                  src={s.image}
+                  alt={s.alt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 35vw"
+                  className={s.cardBackground ? "object-contain" : "object-cover object-top"}
+                />
+              </div>
               <div className="flex flex-col justify-between gap-6 bg-ground p-8">
                 <div className="flex flex-col gap-2.5">
                   <div className="font-heading text-[10px] font-semibold tracking-kicker text-steel-700">
                     {s.kicker}
                   </div>
-                  <h2 className="font-heading text-3xl leading-tight transition-colors group-hover:text-steel-700">
+                  <h2 className="flex items-center gap-2.5 font-heading text-3xl leading-tight transition-colors group-hover:text-steel-700">
+                    {s.logo && <Image src={s.logo} width={30} height={30} alt="" />}
                     {s.title}
                   </h2>
                   <p className="max-w-2xl text-[15px] leading-[1.7] text-neutral-700">

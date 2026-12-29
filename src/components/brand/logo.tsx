@@ -1,5 +1,4 @@
-// "Datum" mark (direction 1a): two stems with the crossbar as a datum line.
-// Colors and lockup proportions come from the Huber brand guidelines.
+// Two rotationally symmetric halves with a diagonal cut through the H.
 // Fonts come from the layout's --font-body / --font-heading variables.
 const COLORS = {
   default: { stem: "#1d1f20", bar: "#5980a6", name: "#1d1f20", sub: "#7a7a7d" },
@@ -27,9 +26,8 @@ export function HuberMark({
       aria-label={decorative ? undefined : "Huber Software"}
       aria-hidden={decorative || undefined}
     >
-      <rect x="14" y="12" width="9" height="40" fill={c.stem} />
-      <rect x="41" y="12" width="9" height="40" fill={c.stem} />
-      <rect x="23" y="29" width="18" height="9" fill={c.bar} />
+      <path d="M6 14 21 5V25H35L26 39H21V51L6 60Z" fill={c.stem} />
+      <path d="M58 50 43 59V39H29L38 25H43V13L58 4Z" fill={c.bar} />
     </svg>
   );
 }
@@ -57,8 +55,8 @@ export function HuberLogo({
           style={{
             fontFamily: "var(--font-body), system-ui, sans-serif",
             fontSize: size * 0.525,
-            fontWeight: 500,
-            letterSpacing: "0.1em",
+            fontWeight: 700,
+            letterSpacing: "0.08em",
             lineHeight: 1,
             color: c.name,
           }}

@@ -11,11 +11,30 @@ export const metadata: Metadata = {
 };
 
 const FACTS = [
-  ["ROLE", "Founder, designer, engineer"],
-  ["DISTRIBUTION", "App Store and Google Play"],
-  ["SPOT MAP", `${TRICKBOOK.mappedSpots} locations`],
-  ["AI COACH", "Kaori"],
+  ["Mapped spots", TRICKBOOK.mappedSpots],
+  ["Tricks tracked", TRICKBOOK.tricks],
+  ["TrickLists", TRICKBOOK.lists],
+  ["Riders", TRICKBOOK.riders],
+  ["Trickipedia entries", TRICKBOOK.entries],
 ];
+
+const GALLERY = [
+  {
+    title: "Pick a trick. Keep score.",
+    body: "A rider can go from watching a tutorial to adding the trick to a list for Saturday. Each landing fills in the progress bar. Snowboarders can ask Kaori what to try next, based on what they already ride.",
+    screens: [["trickipedia", "Trick tutorials and difficulty levels"], ["tricklists", "Lists with landed progress bars"], ["homies", "Messages with friends and Kaori"]],
+  },
+  {
+    title: "Plan a day in a new city.",
+    body: "Find a park on the map, check the local shop directory for gear and see if there’s a contest or film premiere nearby.",
+    screens: [["spots", "Spot map with clustered pins"], ["shops", "Local skate shop directory"], ["events", "Contests and premieres"]],
+  },
+  {
+    title: "Share the clip that took all day.",
+    body: "Post a make to the crew’s feed, look up a favorite pro or settle in for a full film on The Couch.",
+    screens: [["feed", "Session clips in The Feed"], ["pros", "Pro rider directory"], ["couch", "Films on The Couch"]],
+  },
+] as const;
 
 const STACK = [
   "REACT NATIVE",
@@ -28,7 +47,7 @@ const STACK = [
 
 export default function TrickBookCaseStudy() {
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-16 px-5 py-20 md:px-10 md:py-24">
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-16 px-5 pb-20 pt-10 md:px-10 md:pb-24 md:pt-14">
       <JsonLd
         data={breadcrumbs([
           { name: "Work", path: "/work" },
@@ -36,74 +55,80 @@ export default function TrickBookCaseStudy() {
         ])}
       />
       <div className="flex flex-col gap-6">
-        <Kicker className="tracking-label">Case study / Our product</Kicker>
+        <div className="flex items-center gap-4">
+          <Image src={TRICKBOOK.logo} width={56} height={56} alt="" />
+          <Kicker className="tracking-label">TrickBook / Our product</Kicker>
+        </div>
         <h1 className="font-heading text-5xl font-semibold leading-[1.05] md:text-6xl">
-          Built for the next session.
+          From “I want to try that” to “I landed it.”
         </h1>
         <p className="max-w-2xl text-lg leading-[1.7] text-neutral-700">
           {TRICKBOOK.summary}
         </p>
+        <figure className="mt-2">
+          <a href="/work/trickbook-website.webp" target="_blank" rel="noopener noreferrer"
+            className="group block text-sm text-steel-700">
+            <Image
+              src="/work/trick-book.webp"
+              alt={TRICKBOOK.previewAlt}
+              width={1920}
+              height={1280}
+              sizes="(max-width: 1024px) 100vw, 944px"
+              className="h-auto w-full"
+              priority
+            />
+            <span className="mt-3 block text-right underline underline-offset-4 group-hover:text-steel-900">
+              Open full-size website screenshot ↗
+            </span>
+          </a>
+        </figure>
       </div>
 
-      <Blueprint className="relative aspect-[16/10]">
-        <Image
-          src="/work/trick-book.webp"
-          alt="TrickBook website preview"
-          fill
-          sizes="(max-width: 896px) 100vw, 896px"
-          className="object-cover object-top"
-          priority
-        />
-      </Blueprint>
-
-      <Blueprint className="grid gap-px bg-divider sm:grid-cols-2 lg:grid-cols-4">
+      <section>
+        <Kicker className="mb-4">TrickBook in numbers / December 29, 2026</Kicker>
+      <Blueprint className="grid gap-px bg-divider grid-cols-2 md:grid-cols-5">
         {FACTS.map(([k, v]) => (
-          <div key={k} className="flex flex-col gap-1.5 bg-ground px-6 py-5">
-            <div className="font-heading text-[10px] font-semibold tracking-kicker text-neutral-600">
+          <div key={k} className="flex flex-col-reverse justify-end gap-1.5 bg-steel-900 px-4 py-5 text-ground max-md:last:col-span-2">
+            <div className="text-sm">
               {k}
             </div>
-            <div className="text-[14.5px] font-medium">{v}</div>
+            <div className="font-heading text-4xl font-semibold">{v}</div>
           </div>
         ))}
       </Blueprint>
+      </section>
+
+      {GALLERY.map(({title, body, screens}) => (
+        <section key={title}>
+          <h2 className="font-heading text-4xl font-semibold">{title}</h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-neutral-700">{body}</p>
+          <div className="mt-6 flex snap-x gap-5 overflow-x-auto bg-surface p-5 sm:grid sm:grid-cols-3">
+            {screens.map(([id, caption]) => (
+              <a key={id} href={`/work/tb-${id}.webp`} target="_blank" rel="noopener noreferrer"
+                className="w-4/5 shrink-0 snap-center text-sm hover:underline sm:w-auto">
+                <Image src={`/work/tb-${id}.webp`} width={640} height={1385} sizes="(max-width:640px) 75vw, 260px"
+                  alt="" className="mb-3 w-full rounded-2xl" />
+                {caption} ↗
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
 
       <div className="flex flex-col gap-10 text-[16px] leading-[1.75] text-neutral-700">
         <div>
           <h2 className="mb-3 font-heading text-3xl font-semibold text-ink">
-            What it is
+            One product across web, iOS and Android
           </h2>
           <p>
-            TrickBook brings trick tutorials, progression tracking and a map
-            of {TRICKBOOK.mappedSpots} spots together with events, shops and
-            riding media. The product includes React Native apps on both
-            stores, a Next.js website and an Express and MongoDB backend on AWS.
-          </p>
-        </div>
-        <div>
-          <h2 className="mb-3 font-heading text-3xl font-semibold text-ink">
-            Kaori, the AI coach
-          </h2>
-          <p>
-            Kaori helps riders work through tricks and plan what to try next.
-            The coaching sits alongside the tutorials and progression tools,
-            so a rider can move from a question to something to practice.
-            The product site has the current feature details and app downloads.
+            Wes founded, designed and built TrickBook. We maintain the React Native
+            apps, the Next.js site and the Express and MongoDB backend on AWS.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
             {STACK.map((t) => (
               <Tag key={t}>{t}</Tag>
             ))}
           </div>
-        </div>
-        <div>
-          <h2 className="mb-3 font-heading text-3xl font-semibold text-ink">
-            What we bring to client work
-          </h2>
-          <p>
-            We handle the app, backend, store releases and ongoing product
-            work. Running the product ourselves keeps us close to the
-            maintenance and distribution work that continues after a launch.
-          </p>
         </div>
       </div>
 
@@ -116,8 +141,10 @@ export default function TrickBookCaseStudy() {
         >
           Visit thetrickbook.com
         </a>
+        <a className="text-steel-700 underline" href="https://apps.apple.com/us/app/the-trick-book/id6446022788">App Store</a>
+        <a className="text-steel-700 underline" href="https://play.google.com/store/apps/details?id=com.thetrickbook.trickbook">Google Play</a>
         <PrimaryCta href="/contact" className="ml-auto">
-          Book a call
+          Discuss an app
         </PrimaryCta>
       </div>
     </div>
