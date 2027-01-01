@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, FilePenLine, Files, Github } from "lucide-react";
 import { Blueprint, Kicker } from "@/components/brand/datum";
+import { SudokuFeature } from "@/components/brand/sudoku-feature";
 import { JsonLd } from "@/components/seo/json-ld";
 import { SITE } from "@/lib/site";
-import { HELIO, TRICKBOOK } from "@/lib/products";
+import { HELIO, SUDOKU, TRICKBOOK } from "@/lib/products";
 import { FEATURED, HIGHLIGHTS, REPOS } from "@/lib/tools";
 
 const TITLE = "Tools & Open Source: Backscroll, ClipTube and More";
@@ -44,14 +45,16 @@ const PRODUCTS = [
   },
   {
     slug: "trick-book", title: TRICKBOOK.name, href: TRICKBOOK.url, body: TRICKBOOK.summary,
-    logo: TRICKBOOK.logo, image: "/work/trick-book.webp", alt: TRICKBOOK.previewAlt,
+    logo: TRICKBOOK.logo, image: TRICKBOOK.preview, alt: TRICKBOOK.previewAlt,
   },
 ];
 
 const CATALOG = [
   ...FEATURED,
   ...HIGHLIGHTS.map((repo) => ({ ...repo, href: repo.overview })),
-  ...REPOS, ...UTILITIES, ...PRODUCTS,
+  ...REPOS, ...UTILITIES,
+  { title: SUDOKU.name, href: SUDOKU.url, body: SUDOKU.summary },
+  ...PRODUCTS,
 ];
 
 export default function ToolsPage() {
@@ -154,6 +157,7 @@ export default function ToolsPage() {
                 <p className="text-sm leading-relaxed text-neutral-700">{repo.body}</p>
                 <div className="mt-auto flex flex-wrap items-center gap-5 text-sm font-medium text-steel-700">
                   <Link href={repo.overview} className="underline underline-offset-4">{repo.action} ↗</Link>
+                  {repo.slug === "tide" && <a className="underline underline-offset-4" href="#sudoku">Sudoku ↓</a>}
                   <a href={repo.href} className="inline-flex items-center gap-2 hover:underline">
                     <Github size={16} aria-hidden /> <span className="sr-only">{repo.title} on </span>GitHub ↗
                   </a>
@@ -198,7 +202,8 @@ export default function ToolsPage() {
 
       <section id="products" className="scroll-mt-24">
         <h2 className="mb-6 font-heading text-4xl font-semibold">Products</h2>
-        <div className="grid gap-7 md:grid-cols-2">
+        <SudokuFeature />
+        <div className="mt-7 grid gap-7 md:grid-cols-2">
           {PRODUCTS.map((p) => (
             <Blueprint key={p.slug} id={p.slug} className="flex scroll-mt-24 flex-col">
               <div className="relative aspect-[3/2] bg-steel-900">

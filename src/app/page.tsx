@@ -14,7 +14,7 @@ import { ClientReviews } from "@/components/brand/client-reviews";
 import { UPWORK_PROFILE_URL } from "@/lib/stats";
 import { SITE } from "@/lib/site";
 import { Reveal } from "@/components/brand/reveal";
-import { AI_SUPPORT, HELIO, TRICKBOOK } from "@/lib/products";
+import { AI_SUPPORT, HELIO, SUDOKU, TRICKBOOK } from "@/lib/products";
 import { TEAM } from "@/lib/team";
 
 export const metadata: Metadata = {
@@ -193,6 +193,14 @@ export default function Home() {
             </Link>
           ))}
         </div>
+        <a href={`${SUDOKU.url}#play`} className="group mt-9 flex flex-wrap items-center gap-4 border-y border-divider py-5">
+          <Image src={SUDOKU.logo} width={40} height={40} alt="" />
+          <div className="min-w-[min(100%,12rem)] flex-1">
+            <h3 className="font-heading text-2xl font-semibold">Sudoku by Huber Software</h3>
+            <p className="text-sm text-neutral-700">30 puzzles generated with MoonBit. No ads or sign-in.</p>
+          </div>
+          <span className="text-sm font-semibold text-steel-700 underline-offset-4 group-hover:underline">Play Sudoku ↗</span>
+        </a>
       </section>
 
       {/* Team */}

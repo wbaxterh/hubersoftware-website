@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ClaimsPreview } from "@/components/brand/client-proof";
+import { SudokuFeature } from "@/components/brand/sudoku-feature";
 import { Kicker, PrimaryCta } from "@/components/brand/datum";
 import { Reveal } from "@/components/brand/reveal";
 import { JsonLd, breadcrumbs } from "@/components/seo/json-ld";
@@ -9,7 +10,7 @@ import { AI_SUPPORT, BLUEGRASS, HELIO, TRICKBOOK } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Work | Products and Client Platforms",
-  description: "See the Bluegrass claims platform, AI support for TechInnovators and two products we run ourselves: Helio and TrickBook.",
+  description: "See the Bluegrass claims platform, AI support for TechInnovators and three products we run ourselves: Helio, TrickBook and Sudoku.",
   alternates: { canonical: "/work" },
 };
 
@@ -29,7 +30,7 @@ const CASES = [
 
 const PRODUCTS = [
   { ...HELIO, href: "/work/helio", note: HELIO.demoLabel },
-  { ...TRICKBOOK, href: "/work/trick-book", note: "TrickBook on web and mobile" },
+  { ...TRICKBOOK, href: "/work/trick-book", note: "TrickBook homepage" },
 ];
 
 export default function WorkPage() {
@@ -66,7 +67,7 @@ export default function WorkPage() {
       </div>
       <section id="products" className="scroll-mt-24">
         <h2 className="mb-8 font-heading text-4xl font-semibold leading-tight md:text-5xl">Products we own and operate.</h2>
-        <div className="grid gap-12 md:grid-cols-2 md:gap-8">
+        <div className="mb-10 grid gap-12 md:grid-cols-2 md:gap-8">
           {PRODUCTS.map((product) => (
             <Reveal key={product.href}>
               <Link href={product.href} className="group block">
@@ -82,6 +83,7 @@ export default function WorkPage() {
             </Reveal>
           ))}
         </div>
+        <SudokuFeature />
       </section>
     </div>
   );

@@ -70,13 +70,14 @@ export default function TrickBookCaseStudy() {
           <a className="button-motion bg-steel-900 px-5 py-3 text-white hover:bg-steel-700" href={TRICKBOOK.googlePlay}>Google Play ↗</a>
         </div>
         <figure className="mt-2">
-          <a href="/work/trickbook-website.webp" target="_blank" rel="noopener noreferrer"
+          <a href={TRICKBOOK.preview} target="_blank" rel="noopener noreferrer"
             className="group block text-sm text-steel-700">
             <Image
-              src="/work/trick-book.webp"
+              src={TRICKBOOK.preview}
               alt={TRICKBOOK.previewAlt}
-              width={1920}
-              height={1280}
+              width={2640}
+              height={1760}
+              quality={92}
               sizes="(max-width: 1024px) 100vw, 944px"
               className="h-auto w-full"
               priority

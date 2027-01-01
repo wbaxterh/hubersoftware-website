@@ -1,5 +1,5 @@
 import { SITE } from "@/lib/site";
-import { HELIO, NAVI, TRICKBOOK } from "@/lib/products";
+import { HELIO, NAVI, SUDOKU, TRICKBOOK } from "@/lib/products";
 import { FEATURED, HIGHLIGHTS, REPOS } from "@/lib/tools";
 
 // Entity and product facts share constants with the visible pages.
@@ -27,12 +27,13 @@ Key facts:
 - [Bluegrass Damage Appraisal](${SITE.url}/work/bluegrass-damage-appraisal): claims platform with three portals on AWS, delivered over six months
 - [Helio](${SITE.url}/work/helio): ${HELIO.summary} Current offer: ${HELIO.trial}. Screenshots are product demos with illustrative data, not customer production data.
 - [TrickBook](${SITE.url}/work/trick-book): ${TRICKBOOK.summary}
+- [Sudoku](${SUDOKU.url}): ${SUDOKU.summary} ${SUDOKU.engineering} [MoonBit source](${SUDOKU.source}) · [Android beta](${SUDOKU.url}#android)
 - [AI Support Platform](${SITE.url}/work/ai-support-platform): LangGraph-based voice and chat support, with retrieval, controlled account operations and evaluations
 - [About](${SITE.url}/about): the three people you would work with
 
 ## Tools
 
-- [Tools and products](${SITE.url}/tools): Backscroll, ClipTube, Navi Notetaker, Helio, TrickBook, a free PDF merger and NDA signing with Huber Software
+- [Tools and products](${SITE.url}/tools): Backscroll, ClipTube, Navi Notetaker, Helio, TrickBook, Sudoku, a free PDF merger and NDA signing with Huber Software
 ${FEATURED.map((tool) => `- [${tool.title}](${tool.href}): ${tool.status}. ${tool.body} ${tool.pricing} ${tool.note}
 ${tool.actions.map(([label, path]) => `  - [${label}](${tool.href}${path})`).join("\n")}`).join("\n")}
 - [Navi Notetaker](${SITE.url}${NAVI.path}): Open-source Windows preview. [Setup guide](${NAVI.setup})

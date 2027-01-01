@@ -1,5 +1,4 @@
-// Public product descriptions reviewed against helioiot.com and
-// thetrickbook.com on 2026-12-02. Keep repeated facts in one place.
+// Shared product facts for the website, catalog and llms.txt.
 export const HELIO = {
   name: "Helio",
   logo: "/work/helio-mark.webp",
@@ -57,8 +56,9 @@ export const TRICKBOOK = {
   url: "https://thetrickbook.com",
   appStore: "https://apps.apple.com/us/app/the-trick-book/id6446022788",
   googlePlay: "https://play.google.com/store/apps/details?id=com.thetrickbook.trickbook",
-  previewAlt: "TrickBook’s website alongside a snowboard clip in the mobile app’s feed",
-  card: "/work/tb-card.webp",
+  previewAlt: "TrickBook’s “Join the Boardsports Platform” homepage with riders surrounding the Trickipedia app",
+  card: "/work/trickbook-boardsports-card.webp",
+  preview: "/work/trickbook-boardsports.webp",
   mappedSpots,
   tricks: "2,132",
   lists: "538",
@@ -66,6 +66,17 @@ export const TRICKBOOK = {
   entries: "389",
   summary:
     `An action-sports app with ${mappedSpots} mapped spots and Kaori, an AI snowboard coach. Riders build trick lists and track what they land. Available on the App Store and Google Play.`,
+} as const;
+
+export const SUDOKU = {
+  name: "Sudoku",
+  url: "https://sudoku.hubersoftware.com/",
+  source: "https://github.com/wbaxterh/tide/tree/main/examples/sudoku",
+  logo: "/work/sudoku-icon.webp",
+  preview: "/work/sudoku.webp",
+  previewAlt: "Sudoku puzzle with a highlighted row and column beside Hokusai’s print of Mount Fuji",
+  summary: "Play 30 puzzles across three difficulty levels, free in your browser. No ads or sign-in. Your browser saves your progress and pencil notes.",
+  engineering: "We wrote the puzzle generator in MoonBit as part of Tide. It checks that each board has exactly one solution.",
 } as const;
 
 export const BLUEGRASS = {

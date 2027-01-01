@@ -49,7 +49,13 @@ test('tools metadata and collection schema identify this page and the real publi
   assert.equal(collection.publisher['@id'], 'https://hubersoftware.com/#organization');
   const items = collection.mainEntity.itemListElement;
   assert.equal(collection.mainEntity.numberOfItems, items.length);
-  assert.equal(new Set(items.map(({ item }) => item.url)).size, 14);
+  assert.equal(new Set(items.map(({ item }) => item.url)).size, 15);
+  const sudoku = items.find(({ item }) => item.name === 'Sudoku');
+  assert.equal(sudoku.item.url, 'https://sudoku.hubersoftware.com/');
+  for (const href of ['https://sudoku.hubersoftware.com/#play', 'https://sudoku.hubersoftware.com/#android', 'https://github.com/wbaxterh/tide/tree/main/examples/sudoku']) {
+    assert.ok(html.includes(`href="${href}"`), href);
+  }
+  assert.ok(!html.includes('github.com/wbaxterh/sudoku-site'));
   const navi = collection.mainEntity.itemListElement.find(({item}) => item.name === 'Navi Notetaker');
   assert.equal(navi.item.url, 'https://hubersoftware.com/tools/navi-notetaker');
   const preview = await readFile('.next/server/app/tools/navi-notetaker.html', 'utf8');
