@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Kicker, PrimaryCta, Tag } from "@/components/brand/datum";
 import { JsonLd, breadcrumbs } from "@/components/seo/json-ld";
 import { ClientQuote } from "@/components/brand/client-proof";
+import { InlineAd } from "@/components/inline-ad";
 import { AI_SUPPORT } from "@/lib/products";
 
 export const metadata: Metadata = {
@@ -77,6 +78,7 @@ export default function AiPlatformCaseStudy() {
         </div>
       </section>
       <ClientQuote review={AI_SUPPORT.review} />
+      <InlineAd />
 
       <div className="flex max-w-3xl flex-col gap-10 text-[16px] leading-[1.75] text-neutral-700">
         <div>

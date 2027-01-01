@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ClaimsPreview } from "@/components/brand/client-proof";
 import { SudokuFeature } from "@/components/brand/sudoku-feature";
+import { InlineAd } from "@/components/inline-ad";
 import { Kicker, PrimaryCta } from "@/components/brand/datum";
 import { Reveal } from "@/components/brand/reveal";
 import { JsonLd, breadcrumbs } from "@/components/seo/json-ld";
@@ -83,6 +84,7 @@ export default function WorkPage() {
             </Reveal>
           ))}
         </div>
+        <InlineAd className="my-14" />
         <SudokuFeature />
       </section>
     </div>

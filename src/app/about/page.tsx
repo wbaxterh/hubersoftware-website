@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Blueprint, Kicker, PrimaryCta } from "@/components/brand/datum";
 import { TEAM } from "@/lib/team";
+import { InlineAd } from "@/components/inline-ad";
 
 export const metadata: Metadata = {
   title: "About | Meet the Huber Team",
@@ -69,6 +70,7 @@ export default function AboutPage() {
           </p>
         </div>
       </section>
+      <InlineAd />
       <section>
         <h2 className="mb-7 font-heading text-4xl font-semibold">How we work with you</h2>
         <Blueprint className="grid gap-px bg-divider sm:grid-cols-2 lg:grid-cols-4">

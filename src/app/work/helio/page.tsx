@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Blueprint, Kicker, PrimaryCta, Tag } from "@/components/brand/datum";
 import { JsonLd, breadcrumbs } from "@/components/seo/json-ld";
 import { HELIO } from "@/lib/products";
+import { InlineAd } from "@/components/inline-ad";
 
 export const metadata: Metadata = {
   title: "Helio Case Study | HLink and HView Machine Monitoring",
@@ -102,6 +103,7 @@ export default function HelioCaseStudy() {
         ))}
       </Blueprint>
 
+      <InlineAd />
       <section className="flex flex-col gap-10" aria-label="HView product demos">
         {[HELIO.screens[1], {
           title: "Alarm 2041: the spindle overheated",

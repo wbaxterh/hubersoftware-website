@@ -73,9 +73,9 @@ export const SUDOKU = {
   url: "https://sudoku.hubersoftware.com/",
   source: "https://github.com/wbaxterh/tide/tree/main/examples/sudoku",
   logo: "/work/sudoku-icon.webp",
-  preview: "/work/sudoku.webp",
+  preview: "/work/sudoku-play.webp",
   previewAlt: "Sudoku puzzle with a highlighted row and column beside Hokusai’s print of Mount Fuji",
-  summary: "Play 30 puzzles across three difficulty levels, free in your browser. No ads or sign-in. Your browser saves your progress and pencil notes.",
+  summary: "Play 30 free puzzles across three difficulty levels without signing in. Your browser saves your progress and pencil notes.",
   engineering: "We wrote the puzzle generator in MoonBit as part of Tide. It checks that each board has exactly one solution.",
 } as const;
 

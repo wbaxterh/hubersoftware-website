@@ -31,6 +31,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Wes Huber" }],
   creator: SITE.name,
   publisher: SITE.legalName,
+  other: { "google-adsense-account": "ca-pub-1227415973838241" },
   alternates: {
     canonical: "/",
   },

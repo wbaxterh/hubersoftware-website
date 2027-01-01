@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Blueprint, Kicker, PrimaryCta, Tag } from "@/components/brand/datum";
 import { JsonLd, breadcrumbs } from "@/components/seo/json-ld";
 import { TRICKBOOK } from "@/lib/products";
+import { InlineAd } from "@/components/inline-ad";
 
 export const metadata: Metadata = {
   title: "TrickBook Case Study | An Action-Sports App We Build and Run",
@@ -103,6 +104,7 @@ export default function TrickBookCaseStudy() {
       </Blueprint>
       </section>
 
+      <InlineAd />
       {GALLERY.map(({title, body, screens}) => (
         <section key={title}>
           <h2 className="font-heading text-4xl font-semibold">{title}</h2>

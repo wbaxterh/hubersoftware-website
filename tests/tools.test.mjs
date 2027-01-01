@@ -38,6 +38,18 @@ test('ClipTube links to the local trimmer and Windows setup, and public projects
   }
 });
 
+test('AdSense publisher matches ads.txt and forms, uploads and agreements have no ad placements', async () => {
+  const seller = (await readFile('public/ads.txt', 'utf8')).trim().split(', ');
+  assert.match(seller[1], /^pub-\d{16}$/);
+  const tools = await readFile('.next/server/app/tools.html', 'utf8');
+  assert.ok(tools.includes(`name="google-adsense-account" content="ca-${seller[1]}"`));
+  assert.equal((tools.match(/<aside[^>]*data-inline-ad/g) || []).length, 2);
+  for (const route of ['contact', 'tools/pdf-merger', 'nda-sign', 'sign/nda', 'sign/helio-nda', 'privacy', 'terms']) {
+    const html = await readFile(`.next/server/app/${route}.html`, 'utf8');
+    assert.doesNotMatch(html, /data-inline-ad|adsbygoogle\.js/, route);
+  }
+});
+
 test('tools metadata and collection schema identify this page and the real publisher', async () => {
   const html = await readFile('.next/server/app/tools.html', 'utf8');
   assert.ok(html.includes('rel="canonical" href="https://hubersoftware.com/tools"'));

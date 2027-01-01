@@ -77,6 +77,9 @@
 }
 
 @layer components {
+  [data-inline-ad]:has([data-ad-status="unfilled"]) { display: none; }
+  [data-inline-ad]:not(:has([data-ad-status="filled"])) > span { visibility: hidden; }
+
   /* Simple frames retain the original palette without decorative crosshairs. */
   .blueprint {
     position: relative;

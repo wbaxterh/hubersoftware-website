@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       <h1 className="mt-5 font-heading text-4xl font-semibold leading-tight md:text-5xl">
         Privacy policy
       </h1>
-      <p className="mt-3 text-sm text-neutral-600">Effective July 26, 2026</p>
+      <p className="mt-3 text-sm text-neutral-600">Effective January 1, 2027</p>
 
       <div className="mt-10 flex flex-col gap-8 text-[16px] leading-[1.75] text-neutral-700">
         <p>
@@ -39,9 +39,9 @@ export default function PrivacyPage() {
             What we do with it
           </h2>
           <p>
-            We reply to you. That is the use. We do not sell your information,
-            share it with advertisers, or add you to a mailing list you did not
-            ask for.
+            We use your contact details and message to reply to you. We do not
+            send your inquiry to advertisers or add you to a mailing list you
+            did not ask for.
           </p>
         </div>
         <div>
@@ -56,11 +56,20 @@ export default function PrivacyPage() {
         </div>
         <div>
           <h2 className="mb-2 font-heading text-2xl font-semibold text-ink">
-            Cookies and analytics
+            Advertising and privacy choices
           </h2>
           <p>
-            No advertising cookies, no cross site tracking. If we add privacy
-            respecting analytics, this page will say so.
+            We use Google AdSense on selected pages of hubersoftware.com and
+            our Sudoku website. Google and its partners may use cookies, IP
+            addresses, device identifiers and visits to this and other sites
+            to deliver, personalize and measure ads and prevent fraud.
+          </p>
+          <p className="mt-3">
+            Where available, use the privacy choices at the bottom of pages with
+            ads to change consent or opt out. You can also manage personalized ads in{" "}
+            <a className="underline" href="https://myadcenter.google.com/">My Ad Center</a>{" "}
+            or read{" "}
+            <a className="underline" href="https://policies.google.com/technologies/partner-sites">how Google uses data on partner sites</a>.
           </p>
         </div>
         <div>

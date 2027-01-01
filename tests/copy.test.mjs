@@ -65,7 +65,7 @@ test('copy review preserves the legal documents and quoted client wording', asyn
   // Normalize line endings for Windows/Linux, but do not normalize legal wording.
   const legal = {
     'src/components/nda/mutual-nda-text.tsx': '1d7e5f7bbf22ff6719394008bcebc7b67fcaca6879475fe19bb18a8a1360e068',
-    'src/app/privacy/page.tsx': 'cbde2d903b734481f32bcff61fc717f50d287047d80d3d9a089efd5e5dc11b6b',
+    'src/app/privacy/page.tsx': 'ab1e390d19e32de5e282e6966e573cf31175d87f3748bece7f8eb7f97224163e',
     'src/app/terms/page.tsx': 'd3efadb4df568717ea9f04a814da75c1a1e88b668da7c9948e2b12b7ce69db09',
   };
   for (const [path, expected] of Object.entries(legal)) {

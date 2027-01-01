@@ -17,7 +17,7 @@ const ROUTES: Array<{ path: string; priority: number; modified?: string }> = [
   { path: "/tools/pdf-merger", priority: 0.5, modified: "2026-12-29" },
   { path: "/nda-sign", priority: 0.4, modified: "2026-12-29" },
   { path: "/contact", priority: 0.9, modified: "2026-12-29" },
-  { path: "/privacy", priority: 0.2 },
+  { path: "/privacy", priority: 0.2, modified: "2027-01-01" },
   { path: "/terms", priority: 0.2 },
 ];
 

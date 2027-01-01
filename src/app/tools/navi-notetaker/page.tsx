@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Github } from "lucide-react";
 import { Kicker } from "@/components/brand/datum";
 import { NAVI } from "@/lib/products";
+import { InlineAd } from "@/components/inline-ad";
 
 const title = "Navi Notetaker | Open-source meeting notes for Windows";
 export const metadata: Metadata = {
@@ -61,6 +62,7 @@ export default function NaviPage() {
           <a className="inline-block text-steel-700 underline underline-offset-4" href={`${NAVI.docs}privacy`}>Data and privacy ↗</a>
         </div>
       </section>
+      <InlineAd className="mb-12" />
       <section className="flex flex-wrap items-center gap-5 border-t border-divider pt-8">
         <Image src={NAVI.image} alt="" width={60} height={60} />
         <div className="min-w-[min(100%,16rem)] flex-1">

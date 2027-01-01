@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ClaimsPreview, ClientQuote } from "@/components/brand/client-proof";
+import { InlineAd } from "@/components/inline-ad";
 import { Blueprint, Kicker, PrimaryCta } from "@/components/brand/datum";
 import { JsonLd, breadcrumbs } from "@/components/seo/json-ld";
 import { AI_SUPPORT, BLUEGRASS } from "@/lib/products";
@@ -90,6 +91,7 @@ export default function ServicesPage() {
           <p><strong>Retainer.</strong> Reserve engineering time for fixes and new features. Set priorities, capacity and notice terms together.</p>
         </div>
       </section>
+      <InlineAd />
       <section>
         <h2 className="mb-7 font-heading text-4xl font-semibold">Specialist support</h2>
         <Blueprint className="grid gap-px bg-divider md:grid-cols-2">

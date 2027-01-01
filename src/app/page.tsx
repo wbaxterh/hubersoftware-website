@@ -16,6 +16,7 @@ import { SITE } from "@/lib/site";
 import { Reveal } from "@/components/brand/reveal";
 import { AI_SUPPORT, HELIO, SUDOKU, TRICKBOOK } from "@/lib/products";
 import { TEAM } from "@/lib/team";
+import { InlineAd } from "@/components/inline-ad";
 
 export const metadata: Metadata = {
   title: { absolute: `${SITE.name} | ${SITE.tagline}` },
@@ -197,10 +198,11 @@ export default function Home() {
           <Image src={SUDOKU.logo} width={40} height={40} alt="" />
           <div className="min-w-[min(100%,12rem)] flex-1">
             <h3 className="font-heading text-2xl font-semibold">Sudoku by Huber Software</h3>
-            <p className="text-sm text-neutral-700">30 puzzles generated with MoonBit. No ads or sign-in.</p>
+            <p className="text-sm text-neutral-700">30 puzzles generated with MoonBit. Play free without signing in.</p>
           </div>
           <span className="text-sm font-semibold text-steel-700 underline-offset-4 group-hover:underline">Play Sudoku ↗</span>
         </a>
+        <InlineAd className="mt-14" />
       </section>
 
       {/* Team */}

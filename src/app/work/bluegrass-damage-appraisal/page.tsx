@@ -4,6 +4,7 @@ import { ClaimsPreview, ClientQuote } from "@/components/brand/client-proof";
 import { Kicker, PrimaryCta, Tag } from "@/components/brand/datum";
 import { JsonLd, breadcrumbs } from "@/components/seo/json-ld";
 import { BLUEGRASS } from "@/lib/products";
+import { InlineAd } from "@/components/inline-ad";
 
 export const metadata: Metadata = {
   title: "Bluegrass Damage Appraisal Case Study | Claims Platform on AWS",
@@ -54,6 +55,7 @@ export default function BluegrassCaseStudy() {
           ))}
         </ol>
       </section>
+      <InlineAd />
       <section className="grid gap-5 md:grid-cols-[1fr_2fr]">
         <h2 className="font-heading text-4xl font-semibold">What we handed over</h2>
         <div className="space-y-5 leading-relaxed text-neutral-700">

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight, FilePenLine, Files, Github } from "lucide-react";
 import { Blueprint, Kicker } from "@/components/brand/datum";
 import { SudokuFeature } from "@/components/brand/sudoku-feature";
+import { InlineAd } from "@/components/inline-ad";
 import { JsonLd } from "@/components/seo/json-ld";
 import { SITE } from "@/lib/site";
 import { HELIO, SUDOKU, TRICKBOOK } from "@/lib/products";
@@ -136,6 +137,7 @@ export default function ToolsPage() {
         ))}
       </section>
 
+      <InlineAd />
       <section id="open-source" className="scroll-mt-24">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <h2 className="font-heading text-4xl font-semibold">Open source</h2>
@@ -200,6 +202,7 @@ export default function ToolsPage() {
         </Blueprint>
       </section>
 
+      <InlineAd />
       <section id="products" className="scroll-mt-24">
         <h2 className="mb-6 font-heading text-4xl font-semibold">Products</h2>
         <SudokuFeature />
